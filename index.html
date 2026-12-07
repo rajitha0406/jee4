@@ -1,609 +1,120 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>JEE Main plan: 14 Oct to 8 Dec</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<title>Revision Tracker · Dec 7–30</title>
 <style>
-:root{
-  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
-  --bg:#f4f6fa;--surface:#ffffff;--ink:#17203a;--muted:#5c6684;--line:#dde2ee;
-  --phy:#2f6fe4;--phy-bg:#e4edfd;--che:#1f9a62;--che-bg:#e1f4ea;--mat:#c98712;--mat-bg:#fbefd5;--mix:#7a82a0;--mix-bg:#eceef5;
-  --accent:#17203a;--done:#1f9a62;
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#0f1424;--surface:#181f35;--ink:#e9edf8;--muted:#9aa4c4;--line:#2a3352;
-    --phy:#6a9bff;--phy-bg:#1d2b4f;--che:#4cc58a;--che-bg:#153427;--mat:#e8b04a;--mat-bg:#3a2e14;--mix:#8d96b6;--mix-bg:#242c47;
-    --accent:#e9edf8;--done:#4cc58a;color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#0f1424;--surface:#181f35;--ink:#e9edf8;--muted:#9aa4c4;--line:#2a3352;
-  --phy:#6a9bff;--phy-bg:#1d2b4f;--che:#4cc58a;--che-bg:#153427;--mat:#e8b04a;--mat-bg:#3a2e14;--mix:#8d96b6;--mix-bg:#242c47;
-  --accent:#e9edf8;--done:#4cc58a;color-scheme:dark;
-}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f5f6fb;--card:#fff;--tx:#1b1b2f;--mu:#6b6f85;--bd:#e3e5f0;--ac:#3b11d4;--ph:#d9480f;--ch:#2b8a3e;--ma:#1c7ed6;--mock:#fff4e0;--ok:#e6f6ea;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121320;--card:#1c1e30;--tx:#eceefa;--mu:#9a9fb8;--bd:#2d3048;--ac:#8c7bff;--ph:#ff8a5c;--ch:#5fd07a;--ma:#5aaaf5;--mock:#3a2f14;--ok:#173424;color-scheme:dark}}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.5}
-h1,h2,h3{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;margin:0;letter-spacing:-.01em}
-.wrap{max-width:900px;margin:0 auto;padding:20px 16px 60px}
-header h1{font-size:28px;line-height:1.15}
-header p{margin:6px 0 0;color:var(--muted)}
-.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.theme{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0 8px}
-.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
-.stat b{font-family:"Bricolage Grotesque",sans-serif;font-size:24px;display:block}
-.stat span{color:var(--muted);font-size:13px}
-.bar{height:6px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:8px}
-.bar i{display:block;height:100%;background:var(--done);width:0;transition:width .3s}
-nav{display:flex;gap:6px;margin:18px 0 14px;border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;padding-top:6px}
-nav button{background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);font:inherit;font-weight:600;padding:10px 14px;cursor:pointer}
-nav button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
-button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--phy);outline-offset:2px}
-.day{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin:0 0 12px;overflow:hidden}
-.day>summary{list-style:none;cursor:pointer;padding:14px 16px;display:block}
-.day>summary::-webkit-details-marker{display:none}
-.dayhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.dayhead h3{font-size:18px}
-.dayhead small{color:var(--muted)}
-.today-tag{background:var(--ink);color:var(--bg);border-radius:6px;padding:1px 8px;font-size:12px;font-weight:600;margin-left:8px}
-.note{color:var(--muted);font-size:13px;margin-top:2px}
-.seg{display:flex;height:10px;border-radius:5px;overflow:hidden;margin-top:10px;gap:2px}
-.seg i{display:block;height:100%}
-.c-Physics{background:var(--phy)}.c-Chemistry{background:var(--che)}.c-Maths{background:var(--mat)}.c-Mixed{background:var(--mix)}
-.blocks{padding:4px 16px 14px}
-.block{border-top:1px dashed var(--line);padding:10px 0}
-.block:first-child{border-top:0}
-.bt{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;font-weight:600;margin-bottom:4px}
-.item{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;margin:4px 0;border-left:4px solid var(--mix);background:var(--mix-bg)}
-.item.Physics{border-left-color:var(--phy);background:var(--phy-bg)}
-.item.Chemistry{border-left-color:var(--che);background:var(--che-bg)}
-.item.Maths{border-left-color:var(--mat);background:var(--mat-bg)}
-.item input{width:20px;height:20px;margin-top:2px;accent-color:var(--done);flex:none;cursor:pointer}
-.item.done .nm{text-decoration:line-through;opacity:.6}
-.nm{font-weight:600}
-.meta{font-size:13px;color:var(--muted)}
-.chip{display:inline-block;font-size:12px;font-weight:600;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:0 8px;margin-right:6px;color:var(--ink)}
-.mins{margin-left:auto;font-size:13px;color:var(--muted);white-space:nowrap;padding-left:8px}
-.week h2{font-size:19px;margin:22px 0 10px}
-.weekmeta{color:var(--muted);font-size:13px;margin:-6px 0 10px}
-.tbl{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:18px}
-.tbl th,.tbl td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:middle}
-.tbl th{font-weight:600;color:var(--muted);background:var(--bg)}
-.tbl tr:last-child td{border-bottom:0}
-.tblwrap{overflow-x:auto}
-select{font:inherit;font-size:13px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 6px}
-.sub{display:flex;align-items:center;gap:8px;margin:20px 0 8px}
-.sub i{width:12px;height:12px;border-radius:3px;display:inline-block}
-.sub h2{font-size:18px}
-.legend{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0 4px;font-size:13px;color:var(--muted)}
-.legend span{display:inline-flex;align-items:center;gap:6px}
-.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
-.hint{color:var(--muted);font-size:13px;margin:8px 0 16px}
-.empty{color:var(--muted);padding:24px;text-align:center}
-@media (max-width:560px){header h1{font-size:23px}.dayhead h3{font-size:16px}.tbl th,.tbl td{padding:8px}}
-@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
-.alert{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--done);border-radius:10px;padding:10px 14px;margin:12px 0;font-size:14px}
-.alert.warn{border-left-color:#d69e2e}.alert.bad{border-left-color:#e53e3e}
-.abtn{font:inherit;font-size:13px;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:5px 10px;cursor:pointer;margin:4px 6px 4px 0}
-.abtn:hover{background:var(--bg)}
-.badge{display:none;background:#e53e3e;color:#fff;border-radius:999px;padding:0 7px;font-size:12px;margin-left:6px;font-weight:600}
-.card2{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:14px 0}
-.card2 input[type=time]{font:inherit;font-size:13px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:3px 6px}
-.pbar{display:flex;align-items:center;gap:8px;margin:4px 0 10px}
-.pbar .arrow{flex:none;width:42px;height:42px;font-size:22px;line-height:1;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;cursor:pointer}
-.pbar .arrow:disabled{opacity:.35;cursor:default}
-.pbar .arrow:hover:not(:disabled){background:var(--bg)}
-.plabel{flex:1;text-align:center;min-width:0}
-.plabel b{display:block;font-size:16px}
-.plabel small{color:var(--muted)}
-.pbar2{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 10px}
-.pbar2 input[type=date]{font:inherit;font-size:13px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
-.wkstrip{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
-.dchip{flex:1 0 46px;display:flex;flex-direction:column;align-items:center;gap:1px;font:inherit;font-size:12px;background:var(--surface);color:var(--muted);border:1px solid var(--line);border-radius:10px;padding:6px 4px;cursor:pointer}
-.dchip b{font-size:15px;color:var(--ink)}
-.dchip[aria-current="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.dchip[aria-current="true"] b{color:var(--bg)}
-.dchip i{display:block;width:6px;height:6px;border-radius:50%;background:transparent;margin-top:2px}
-.dchip i.ok{background:var(--done)}.dchip i.miss{background:#e53e3e}
-.dchip.tdy{border-color:var(--ink)}
-
-.tm{display:block;font-size:12px;color:var(--ink);font-weight:600}
-.startrow{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:8px 0 4px}
-.startrow input[type=time],.startrow input[type=number]{font:inherit;font-size:13px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:3px 6px}
-.srch{width:100%;font:inherit;font-size:15px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 10px}
-.sres{margin:0 0 14px}
-.sres .card2{margin:8px 0}
-.sres .dates{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.tdform{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;align-items:end}
-.tdform label{display:flex;flex-direction:column;font-size:12px;color:var(--muted);gap:3px}
-.tdform input,.tdform select{font:inherit;font-size:14px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 8px}
-.tdctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 8px 4px}
-.tdctl input[type=date]{font:inherit;font-size:13px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px 6px}
-</style>
-</head>
-<body>
-<div class="wrap">
-<header>
-  <div class="top">
-    <div>
-      <h1>JEE Main plan, 14 Oct to 8 Dec</h1>
-      <p>24 pending chapters plus 41 backlog chapters from 11th, worked in parallel. Tick blocks as you finish them.</p>
-    </div>
-    <div style="text-align:right"><button class="theme" id="themeBtn" type="button">Theme</button><div class="meta" id="sync" aria-live="polite" style="margin-top:6px">Connecting...</div></div>
-  </div>
-  <div class="stats" id="stats"></div>
-  <div class="legend"><span><i class="c-Physics"></i>Physics</span><span><i class="c-Chemistry"></i>Chemistry</span><span><i class="c-Maths"></i>Maths</span><span><i class="c-Mixed"></i>Revision and tests</span></div>
-</header>
-<div id="alertbar" role="status" aria-live="polite"></div>
-<nav role="tablist">
-  <button role="tab" aria-selected="true" data-tab="today">Today</button>
-  <button role="tab" aria-selected="false" data-tab="plan">Full schedule</button>
-  <button role="tab" aria-selected="false" data-tab="chapters">Chapters</button>
-  <button role="tab" aria-selected="false" data-tab="todo">To-do</button>
-  <button role="tab" aria-selected="false" data-tab="behind">Behind<span class="badge" id="behindBadge"></span></button>
-</nav>
-<main id="view"></main>
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:860px;margin:0 auto;padding:16px}
+h1{font-size:21px;margin:4px 0}.s{color:var(--mu);font-size:13px;margin:0 0 12px}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.bar{height:8px;background:var(--bd);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac);width:0;transition:width .3s}
+.row{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin:8px 0 4px}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}@media(max-width:560px){.g{grid-template-columns:1fr}}
+.f{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+button{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;padding:6px 12px;cursor:pointer}
+button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.d{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.d.today{border:2px solid var(--ac)}.d.full{background:var(--ok)}
+.dh{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px}
+.dh b{font-size:16px}.tag{font-size:12px;color:var(--mu)}
+.c{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--bd)}
+.c input{width:20px;height:20px;accent-color:var(--ac);flex:none}
+.c label{flex:1;min-width:150px;cursor:pointer}.c.done label{text-decoration:line-through;color:var(--mu)}
+.sub{font-size:11px;font-weight:700;padding:2px 7px;border-radius:10px;color:#fff;flex:none}
+.P{background:var(--ph)}.C{background:var(--ch)}.M{background:var(--ma)}
+.h{font-size:12px;color:var(--mu);flex:none}
+.mock{background:var(--mock);border-radius:8px;padding:8px 10px;margin-top:8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.mock input[type=number]{width:80px;font:inherit;padding:4px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--tx)}
+.mock input[type=checkbox]{width:20px;height:20px;accent-color:var(--ac)}
+.lg{font-size:12px;color:var(--mu)}
+.sc,select,textarea{font:inherit;padding:4px 6px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--tx)}
+.sc{width:84px;flex:none;text-align:center;font-size:16px;-moz-appearance:textfield}
+.sc::-webkit-outer-spin-button,.sc::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}textarea{width:100%;box-sizing:border-box;min-height:56px;margin-top:6px}
+</style></head><body><div class="w">
+<h1>JEE Revision Tracker</h1>
+<p class="s">First round of revision · 7 Dec – 30 Dec 2026 · skipping 11 &amp; 12 Dec · mock every 3rd study day</p>
+<div class="box"><div class="row"><b>Overall</b><span id="op"></span></div><div class="bar"><i id="ob"></i></div>
+<div class="g" id="sg" style="margin-top:10px"></div></div>
+<div class="f" id="tabs"></div>
+<div class="f" id="fl"></div>
+<div id="days"></div>
+<p class="lg">★ = purple-marked chapter (more time). Hours shown are scaled so everything fits before 30 Dec. Ticks are saved in this browser.</p>
 </div>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
-const DATA = {"days":[{"date":"2026-10-14","dow":"Wed","type":"mini","note":"Missed. The 3 hours are moved into catch-up blocks on 15, 16 and 17 Oct.","total":0,"blocks":[]},{"date":"2026-10-15","dow":"Thu","type":"six","note":"Extra-hours phase (until 20 Oct). Includes 1 hour of catch-up.","total":420,"blocks":[{"n":1,"title":"Physics (fresh-mind block)","mins":120,"items":[{"label":"Ray Optics","tag":"12th \u00b7 Physics","task":"Concepts + solved examples","mins":120,"cls":12,"subj":"Physics"}]},{"n":2,"title":"11th backlog block","mins":105,"items":[{"label":"Units and Dimensions","tag":"11th backlog \u00b7 Physics","task":"Finish + PYQs + error log","mins":15,"cls":11,"subj":"Physics"},{"label":"Motion In One Dimension","tag":"11th backlog \u00b7 Physics","task":"Concepts + solved examples","mins":90,"cls":11,"subj":"Physics"}]},{"n":3,"title":"Chemistry / Maths (12th)","mins":90,"items":[{"label":"p Block (Grp 15-18)","tag":"12th \u00b7 Chemistry","task":"Concepts + solved examples","mins":90,"cls":12,"subj":"Chemistry"}]},{"n":4,"title":"Revision","mins":45,"items":[{"label":"Spaced revision","tag":"Revision","task":"Set up your formula notebook + error log; summarise Units & basic formulas","mins":45,"cls":0,"subj":"Mixed"}]},{"n":5,"title":"Catch-up from 14 Oct","mins":60,"items":[{"label":"Ray Optics","tag":"12th \u00b7 Physics","task":"Catch-up from 14 Oct: concepts + solved examples","mins":60,"cls":12,"subj":"Physics"}]}]},{"date":"2026-10-16","dow":"Fri","type":"mini","note":"Missed. The plan moved forward by one day and now ends on 7 Dec. No extra hours added.","total":0,"blocks":[]},{"date":"2026-10-17","dow":"Sat","type":"six","note":"Extra-hours phase (until 20 Oct). Includes 1 hour of catch-up. Unfinished 12th blocks and spaced revision were moved out on 22 Oct (see the new schedule from 23 Oct).","total":375,"blocks":[{"n":1,"title":"Physics (fresh-mind block)","mins":120,"items":[{"label":"Ray Optics","tag":"12th \u00b7 Physics","task":"Problem practice (JEE level)","mins":120,"cls":12,"subj":"Physics"}]},{"n":2,"title":"11th backlog block","mins":105,"items":[{"label":"Units and Dimensions","tag":"11th \u00b7 Physics","task":"Catch-up from 14 Oct: concepts + solved examples","mins":15,"cls":11,"subj":"Physics"},{"label":"Motion In One Dimension","tag":"11th backlog \u00b7 Physics","task":"Finish + PYQs + error log","mins":90,"cls":11,"subj":"Physics"}]},{"n":3,"title":"Chemistry / Maths (12th)","mins":90,"items":[{"label":"p Block (Grp 15-18)","tag":"12th \u00b7 Chemistry","task":"Catch-up from 14 Oct: concepts + solved examples","mins":45,"cls":12,"subj":"Chemistry"},{"label":"p Block (Grp 15-18)","tag":"12th \u00b7 Chemistry","task":"Problem practice (JEE level)","mins":45,"cls":12,"subj":"Chemistry"}]},{"n":4,"title":"Revision","mins":0,"items":[{"label":"Spaced revision","tag":"Revision","task":"Revise formula sheets + redo wrong questions: Units and Dimensions","mins":45,"cls":0,"subj":"Mixed","skip":true}]},{"n":5,"title":"Catch-up from 14 Oct","mins":60,"items":[{"label":"Ray Optics","tag":"12th \u00b7 Physics","task":"Catch-up from 14 Oct: concepts + solved examples","mins":15,"cls":12,"subj":"Physics"},{"label":"Units and Dimensions","tag":"11th \u00b7 Physics","task":"Catch-up from 14 Oct: concepts + solved examples","mins":45,"cls":11,"subj":"Physics"}]}]},{"date":"2026-10-18","dow":"Sun","type":"sun","note":"Coaching day (9 to 6). Only an evening session. Unfinished 12th blocks and spaced revision were moved out on 22 Oct (see the new schedule from 23 Oct).","total":60,"blocks":[{"n":1,"title":"11th backlog block","mins":60,"items":[{"label":"Basic Concepts of Chemistry","tag":"11th backlog \u00b7 Chemistry","task":"Concepts + solved examples","mins":15,"cls":11,"subj":"Chemistry"},{"label":"Basic Concepts of Chemistry","tag":"11th backlog \u00b7 Chemistry","task":"Problem practice (JEE level)","mins":45,"cls":11,"subj":"Chemistry"}]},{"n":2,"title":"Revision","mins":0,"items":[{"label":"Spaced revision","tag":"Revision","task":"Revise formula sheets + redo wrong questions: Units and Dimensions and Motion In One Dimension","mins":30,"cls":0,"subj":"Mixed","skip":true}]}]},{"date":"2026-10-19","dow":"Mon","type":"six","note":"Extra-hours phase (until 20 Oct). Includes 1 hour of Definite Integration + Area Under Curves revision. Unfinished 12th blocks and spaced revision were moved out on 22 Oct (see the new schedule from 23 Oct).","total":255,"blocks":[{"n":1,"title":"Physics (fresh-mind block)","mins":105,"items":[{"label":"Ray Optics","tag":"12th \u00b7 Physics","task":"Finish + PYQs + error log","mins":105,"cls":12,"subj":"Physics"},{"label":"Wave Optics","tag":"12th \u00b7 Physics","task":"Concepts + solved examples","mins":15,"cls":12,"subj":"Physics","skip":true}]},{"n":2,"title":"11th backlog block","mins":105,"items":[{"label":"Basic Concepts of Chemistry","tag":"11th backlog \u00b7 Chemistry","task":"Problem practice (JEE level) (cont.)","mins":60,"cls":11,"subj":"Chemistry"},{"label":"Basic Concepts of Chemistry","tag":"11th backlog \u00b7 Chemistry","task":"Finish + PYQs + error log","mins":35,"cls":11,"subj":"Chemistry"},{"label":"Basic Mathematics","tag":"11th backlog \u00b7 Maths","task":"Concepts + solved examples","mins":10,"cls":11,"subj":"Maths"}]},{"n":3,"title":"Chemistry / Maths (12th)","mins":45,"items":[{"label":"p Block (Grp 15-18)","tag":"12th \u00b7 Chemistry","task":"Problem practice (JEE level) (cont.)","mins":45,"cls":12,"subj":"Chemistry"},{"label":"p Block (Grp 15-18)","tag":"12th \u00b7 Chemistry","task":"Finish + PYQs + error log","mins":45,"cls":12,"subj":"Chemistry","skip":true}]},{"n":4,"title":"Revision","mins":0,"items":[{"label":"Spaced revision","tag":"Revision","task":"Revise formula sheets + redo wrong questions: Ray Optics and p Block (Grp 15-18)","mins":45,"cls":0,"subj":"Mixed","skip":true}]},{"n":5,"title":"Revision: Definite Integration + Area Under Curves","mins":0,"items":[{"label":"Definite Integration","tag":"12th \u00b7 Maths","task":"Revise properties (King, even/odd, periodic, Leibniz) + 10 solved examples","mins":30,"cls":12,"subj":"Maths","skip":true},{"label":"Area Under Curves","tag":"12th \u00b7 Maths","task":"Revise standard areas (curve and axis, between curves, symmetry) + 8 solved examples","mins":30,"cls":12,"subj":"Maths","skip":true}]}]},{"date":"2026-10-20","dow":"Tue","type":"six","note":"Extra-hours phase (until 20 Oct). Includes 1 hour of Definite Integration + Area Under Curves revision. Unfinished 12th blocks and spaced revision were moved out on 22 Oct (see the new schedule from 23 Oct).","total":285,"blocks":[{"n":1,"title":"Physics (fresh-mind block)","mins":120,"items":[{"label":"Ray Optics","tag":"12th \u00b7 Physics","task":"Extra time: weak areas from your error log + mixed JEE-level problems","mins":120,"cls":12,"subj":"Physics"}]},{"n":2,"title":"11th backlog block","mins":105,"items":[{"label":"Basic Mathematics","tag":"11th backlog \u00b7 Maths","task":"Concepts + solved examples (cont.)","mins":15,"cls":11,"subj":"Maths"},{"label":"Basic Mathematics","tag":"11th backlog \u00b7 Maths","task":"Finish + PYQs + error log","mins":25,"cls":11,"subj":"Maths"},{"label":"Trig. Ratios & Identities","tag":"11th backlog \u00b7 Maths","task":"Concepts + solved examples","mins":65,"cls":11,"subj":"Maths"}]},{"n":3,"title":"Chemistry / Maths (12th)","mins":60,"items":[{"label":"p Block (Grp 15-18)","tag":"12th \u00b7 Chemistry","task":"Finish + PYQs + error log (cont.)","mins":30,"cls":12,"subj":"Chemistry","skip":true},{"label":"p Block (Grp 13 & 14)","tag":"12th \u00b7 Chemistry","task":"Concepts + solved examples","mins":60,"cls":12,"subj":"Chemistry"}]},{"n":4,"title":"Revision","mins":0,"items":[{"label":"Spaced revision","tag":"Revision","task":"Revise formula sheets + redo wrong questions: Motion In One Dimension and Basic Concepts of Chemistry","mins":45,"cls":0,"subj":"Mixed","skip":true}]},{"n":5,"title":"Revision: Definite Integration + Area Under Curves","mins":0,"items":[{"label":"Definite Integration","tag":"12th \u00b7 Maths","task":"Timed PYQ set (12 Qs) + redo every wrong question","mins":30,"cls":12,"subj":"Maths","skip":true},{"label":"Area Under Curves","tag":"12th \u00b7 Maths","task":"Timed PYQ set (10 Qs): sketch each curve first; log your mistakes","mins":30,"cls":12,"subj":"Maths","skip":true}]}]},{"date":"2026-10-21","dow":"Wed","type":"reg","note":"Unfinished 12th blocks and spaced revision were moved out on 22 Oct (see the new schedule from 23 Oct).","total":90,"blocks":[{"n":1,"title":"Physics (fresh-mind block)","mins":0,"items":[{"label":"Ray Optics","tag":"12th \u00b7 Physics","task":"Extra time: PYQs (last 5 years), redo every wrong question, timed 20-Q set","mins":90,"cls":12,"subj":"Physics","skip":true}]},{"n":2,"title":"11th backlog block","mins":80,"items":[{"label":"Trig. Ratios & Identities","tag":"11th backlog \u00b7 Maths","task":"Concepts + solved examples (cont.)","mins":15,"cls":11,"subj":"Maths"},{"label":"Trig. Ratios & Identities","tag":"11th backlog \u00b7 Maths","task":"Finish + PYQs + error log","mins":50,"cls":11,"subj":"Maths"},{"label":"Motion In Two Dimensions","tag":"11th backlog \u00b7 Physics","task":"Concepts + solved examples","mins":15,"cls":11,"subj":"Physics"}]},{"n":3,"title":"Chemistry / Maths (12th)","mins":10,"items":[{"label":"p Block (Grp 13 & 14)","tag":"12th \u00b7 Chemistry","task":"Concepts + solved examples (cont.)","mins":10,"cls":12,"subj":"Chemistry"},{"label":"p Block (Grp 13 & 14)","tag":"12th \u00b7 Chemistry","task":"Finish + PYQs + error log","mins":30,"cls":12,"subj":"Chemistry","skip":true},{"label":"Differential Equations","tag":"12th \u00b7 Maths","task":"Concepts + solved examples","mins":30,"cls":12,"subj":"Maths","skip":true}]},{"n":4,"title":"Revision","mins":0,"items":[{"label":"Spaced revision","tag":"Revision","task":"Revise formula sheets + redo wrong questions: p Block (Grp 15-18) and Basic Mathematics","mins":30,"cls":0,"subj":"Mixed","skip":true}]}]},{"date":"2026-10-22","dow":"Thu","type":"reg","note":"Spaced revision removed. Ray Optics catch-up moved here because Wave Optics now starts on Sunday.","total":240,"blocks":[{"n":1,"title":"Physics (fresh-mind block)","mins":90,"items":[{"label":"Ray Optics","tag":"12th \u00b7 Physics","task":"Catch-up from 21 Oct: PYQs (last 5 years), redo every wrong question, timed 20-Q set","mins":90,"cls":12,"subj":"Physics"}]},{"n":2,"title":"11th backlog block","mins":80,"items":[{"label":"Motion In Two Dimensions","tag":"11th backlog \u00b7 Physics","task":"Concepts + solved examples (cont.)","mins":40,"cls":11,"subj":"Physics"},{"label":"Motion In Two Dimensions","tag":"11th backlog \u00b7 Physics","task":"Problem practice (JEE level)","mins":40,"cls":11,"subj":"Physics"}]},{"n":3,"title":"Chemistry / Maths (12th)","mins":70,"items":[{"label":"Differential Equations","tag":"12th \u00b7 Maths","task":"Concepts + solved examples (cont.)","mins":70,"cls":12,"subj":"Maths"}]}]},{"date":"2026-10-23","dow":"Fri","type":"fri","note":"Trimmed Friday (about 6.5 h): includes the weekly test. If you manage more, add it in the To-do tab. Optical Instruments (2 h) added to the Physics block.","total":390,"blocks":[{"n":1,"title":"Physics (fresh-mind block)","mins":120,"items":[{"label":"Ray Optics","tag":"12th \u00b7 Physics","task":"Optical Instruments (pending Ray Optics topic): concepts, solved examples + JEE-level problems","mins":120,"cls":12,"subj":"Physics"}]},{"n":2,"title":"11th backlog block","mins":120,"items":[{"label":"Motion In Two Dimensions","tag":"11th backlog \u00b7 Physics","task":"Problem practice (JEE level) (cont.)","mins":40,"cls":11,"subj":"Physics"},{"label":"Motion In Two Dimensions","tag":"11th backlog \u00b7 Physics","task":"Finish + PYQs + error log","mins":70,"cls":11,"subj":"Physics"},{"label":"Structure of Atom","tag":"11th backlog \u00b7 Chemistry","task":"Concepts + solved examples","mins":10,"cls":11,"subj":"Chemistry"}]},{"n":4,"title":"Weekly test","mins":90,"items":[{"label":"Weekly timed test","tag":"Test","task":"Timed chapter test (25 Qs each subject, mixed difficulty) on: Units and Dimensions, Motion In One Dimension, Basic Concepts of Chemistry, Basic Mathematics, Trig. Ratios & Identities, Ray Optics, Motion In Two Dimensions","mins":90,"cls":0,"subj":"Mixed"}]},{"n":5,"title":"Test analysis","mins":60,"items":[{"label":"Analyse the test","tag":"Test","task":"Classify every mistake (concept / calculation / silly / time); add to error log; redo wrong questions","mins":60,"cls":0,"subj":"Mixed"}]}]},{"date":"2026-10-24","dow":"Sat","type":"sat","note":"Coaching 5:30 to 8:30 pm. School Saturday (about 2 h free): do Block 1 only. No school: Blocks 1 to 3. Blocks 4 and 5 are optional extra time.","total":420,"blocks":[{"n":1,"title":"Physics (fresh-mind block) [must do, even on a school Saturday]","mins":120,"items":[{"label":"EM Waves","tag":"12th \u00b7 Physics","task":"Concepts + solved examples","mins":45,"cls":12,"subj":"Physics"},{"label":"EM Waves","tag":"12th \u00b7 Physics","task":"Problem practice (JEE level)","mins":75,"cls":12,"subj":"Physics"}]},{"n":2,"title":"Chemistry / Maths (12th) [no-school Saturday]","mins":90,"items":[{"label":"p Block (Grp 15-18)","tag":"12th \u00b7 Chemistry","task":"Catch-up from 19 Oct: Finish + PYQs + error log","mins":45,"cls":12,"subj":"Chemistry"},{"label":"p Block (Grp 15-18)","tag":"12th \u00b7 Chemistry","task":"Catch-up from 20 Oct: Finish + PYQs + error log (cont.)","mins":30,"cls":12,"subj":"Chemistry"},{"label":"p Block (Grp 13 & 14)","tag":"12th \u00b7 Chemistry","task":"Catch-up from 21 Oct: Finish + PYQs + error log","mins":15,"cls":12,"subj":"Chemistry"}]},{"n":3,"title":"Chemistry / Maths (12th), freed revision time [no-school Saturday]","mins":45,"items":[{"label":"p Block (Grp 13 & 14)","tag":"12th \u00b7 Chemistry","task":"Catch-up from 21 Oct: Finish + PYQs + error log","mins":15,"cls":12,"subj":"Chemistry"},{"label":"Differential Equations","tag":"12th \u00b7 Maths","task":"Catch-up from 21 Oct: Concepts + solved examples","mins":30,"cls":12,"subj":"Maths"}]},{"n":4,"title":"11th backlog block [optional]","mins":120,"items":[{"label":"Structure of Atom","tag":"11th backlog \u00b7 Chemistry","task":"Finish + PYQs + error log","mins":120,"cls":11,"subj":"Chemistry"}]},{"n":5,"title":"Doubts + weak areas [optional]","mins":45,"items":[{"label":"Doubt clearing","tag":"Revision","task":"Clear the week's doubt list; re-attempt the questions you got wrong in Friday's test","mins":45,"cls":0,"subj":"Mixed"}]}]},{"date":"2026-10-25","dow":"Sun","type":"sun","note":"Coaching day (9 to 6). Only an evening session. Wave Optics starts today.","total":90,"blocks":[{"n":1,"title":"11th backlog block","mins":60,"items":[{"label":"Permutation Combination","tag":"11th backlog \u00b7 Maths","task":"Concepts + solved examples","mins":60,"cls":11,"subj":"Maths"}]},{"n":2,"title":"Physics (12th), freed revision time","mins":30,"items":[{"label":"Wave Optics","tag":"12th \u00b7 Physics","task":"Concepts + solved examples","mins":30,"cls":12,"subj":"Physics"}]}]},{"date":"2026-10-26","dow":"Mon","type":"reg","note":"","total":270,"blocks":[{"n":1,"title":"Physics (fresh-mind block)","mins":90,"items":[{"label":"Wave Optics","tag":"12th \u00b7 Physics","task":"Concepts + solved examples (cont.)","mins":90,"cls":12,"subj":"Physics"}]},{"n":2,"title":"11th backlog block","mins":80,"items":[{"label":"Permutation Combination","tag":"11th backlog \u00b7 Maths","task":"Concepts + solved examples (cont.)","mins":60,"cls":11,"subj":"Maths"},{"label":"Permutation Combination","tag":"11th backlog \u00b7 Maths","task":"Finish + PYQs + error log","mins":20,"cls":11,"subj":"Maths"}]},{"n":3,"title":"Chemistry / Maths (12th)","mins":70,"items":[{"label":"Definite Integration","tag":"12th \u00b7 Maths","task":"Missed on 19 Oct: Revise properties (King, even/odd, periodic, Leibniz) + 10 solved examples","mins":30,"cls":12,"subj":"Maths"},{"label":"Area Under Curves","tag":"12th \u00b7 Maths","task":"Missed on 19 Oct: Revise standard areas (curve and axis, between curves, symmetry) + 8 solved examples","mins":30,"cls":12,"subj":"Maths"},{"label":"Definite Integration","tag":"12th \u00b7 Maths","task":"Missed on 20 Oct: Timed PYQ set (12 Qs) + redo every wrong question","mins":10,"cls":12,"subj":"Maths"}]},{"n":4,"title":"Chemistry / Maths (12th), freed revision time","mins":30,"items":[{"label":"Definite Integration","tag":"12th \u00b7 Maths","task":"Missed on 20 Oct: Timed PYQ set (12 Qs) + redo every wrong question","mins":20,"cls":12,"subj":"Maths"},{"label":"Area Under Curves","tag":"12th \u00b7 Maths","task":"Missed on 20 Oct: Timed PYQ set (10 Qs): sketch each curve first; log your mistakes","mins":10,"cls":12,"subj":"Maths"}]}]},{"date":"2026-10-27","dow":"Tue","type":"reg","note":"","total":270,"blocks":[{"n":1,"title":"Physics (fresh-mind block)","mins":90,"items":[{"label":"Wave Optics","tag":"12th \u00b7 Physics","task":"Concepts + solved examples (cont.)","mins":15,"cls":12,"subj":"Physics"},{"label":"Wave Optics","tag":"12th \u00b7 Physics","task":"Problem practice (JEE level)","mins":75,"cls":12,"subj":"Physics"}]},{"n":2,"title":"11th backlog block","mins":80,"items":[{"label":"Permutation Combination","tag":"11th backlog \u00b7 Maths","task":"Finish + PYQs + error log (cont.)","mins":40,"cls":11,"subj":"Maths"},{"label":"Laws of Motion","tag":"11th backlog \u00b7 Physics","task":"Concepts + solved examples","mins":40,"cls":11,"subj":"Physics"}]},{"n":3,"title":"Chemistry / Maths (12th)","mins":70,"items":[{"label":"Area Under Curves","tag":"12th \u00b7 Maths","task":"Missed on 20 Oct: Timed PYQ set (10 Qs): sketch each curve first; log your mistakes","mins":20,"cls":12,"subj":"Maths"},{"label":"Differential Equations","tag":"12th \u00b7 Maths","task":"Concepts + solved examples (cont.)","mins":20,"cls":12,"subj":"Maths"},{"label":"Differential Equations","tag":"12th \u00b7 Maths","task":"Problem practice (JEE level)","mins":30,"cls":12,"subj":"Maths"}]},{"n":4,"title":"Physics (12th), freed revision time","mins":30,"items":[{"label":"Wave Optics","tag":"12th \u00b7 Physics","task":"Problem practice (JEE level) (cont.)","mins":30,"cls":12,"subj":"Physics"}]}]},{"date":"2026-10-28","dow":"Wed","type":"reg","note":"","total":270,"blocks":[{"n":1,"title":"Physics (fresh-mind block)","mins":90,"items":[{"label":"Wave Optics","tag":"12th \u00b7 Physics","task":"Problem practice (JEE level) (cont.)","mins":15,"cls":12,"subj":"Physics"},{"label":"Wave Optics","tag":"12th \u00b7 Physics","task":"Finish + PYQs + error log","mins":45,"cls":12,"subj":"Physics"},{"label":"EM Waves","tag":"12th \u00b7 Physics","task":"Problem practice (JEE level) (cont.)","mins":15,"cls":12,"subj":"Physics"},{"label":"EM Waves","tag":"12th \u00b7 Physics","task":"Finish + PYQs + error log","mins":15,"cls":12,"subj":"Physics"}]},{"n":2,"title":"11th backlog block","mins":80,"items":[{"label":"Laws of Motion","tag":"11th backlog \u00b7 Physics","task":"Concepts + solved examples (cont.)","mins":40,"cls":11,"subj":"Physics"},{"label":"Laws of Motion","tag":"11th backlog \u00b7 Physics","task":"Problem practice (JEE level)","mins":40,"cls":11,"subj":"Physics"}]},{"n":3,"title":"Chemistry / Maths (12th)","mins":70,"items":[{"label":"Differential Equations","tag":"12th \u00b7 Maths","task":"Problem practice (JEE level) (cont.)","mins":70,"cls":12,"subj":"Maths"}]},{"n":4,"title":"Physics (12th), freed revision time","mins":30,"items":[{"label":"Magnetic Effects of Current","tag":"12th \u00b7 Physics","task":"Concepts + solved examples","mins":30,"cls":12,"subj":"Physics"}]}]},{"date":"2026-10-29","dow":"Thu","type":"reg","note":"","total":270,"blocks":[{"n":1,"title":"Physics (fresh-mind block)","mins":90,"items":[{"label":"Magnetic Effects of Current","tag":"12th \u00b7 Physics","task":"Concepts + solved examples (cont.)","mins":75,"cls":12,"subj":"Physics"},{"label":"Magnetic Effects of Current","tag":"12th \u00b7 Physics","task":"Problem practice (JEE level)","mins":15,"cls":12,"subj":"Physics"}]},{"n":2,"title":"11th backlog block","mins":80,"items":[{"label":"Laws of Motion","tag":"11th backlog \u00b7 Physics","task":"Problem practice (JEE level) (cont.)","mins":40,"cls":11,"subj":"Physics"},{"label":"Laws of Motion","tag":"11th backlog \u00b7 Physics","task":"PYQs + error log","mins":40,"cls":11,"subj":"Physics"}]},{"n":3,"title":"Chemistry / Maths (12th)","mins":70,"items":[{"label":"Differential Equations","tag":"12th \u00b7 Maths","task":"Problem practice (JEE level) (cont.)","mins":20,"cls":12,"subj":"Maths"},{"label":"Differential Equations","tag":"12th \u00b7 Maths","task":"Finish + PYQs + error log","mins":50,"cls":12,"subj":"Maths"}]},{"n":4,"title":"Physics (12th), freed revision time","mins":30,"items":[{"label":"Magnetic Effects of Current","tag":"12th \u00b7 Physics","task":"Problem practice (JEE level) (cont.)","mins":30,"cls":12,"subj":"Physics"}]}]},{"date":"2026-10-30","dow":"Fri","type":"fri","note":"Trimmed Friday (about 6.0 h): includes the weekly test. If you manage more, add it in the To-do tab.","total":360,"blocks":[{"n":1,"title":"Physics (fresh-mind block)","mins":90,"items":[{"label":"Magnetic Effects of Current","tag":"12th \u00b7 Physics","task":"Problem practice (JEE level) (cont.)","mins":75,"cls":12,"subj":"Physics"},{"label":"Magnetic Effects of Current","tag":"12th \u00b7 Physics","task":"Problem practice (JEE level)","mins":15,"cls":12,"subj":"Physics"}]},{"n":2,"title":"11th backlog block","mins":120,"items":[{"label":"Laws of Motion","tag":"11th backlog \u00b7 Physics","task":"PYQs + error log (cont.)","mins":40,"cls":11,"subj":"Physics"},{"label":"Laws of Motion","tag":"11th backlog \u00b7 Physics","task":"Finish + PYQs + error log","mins":15,"cls":11,"subj":"Physics"},{"label":"Chemical Bonding","tag":"11th backlog \u00b7 Chemistry","task":"Concepts + solved examples","mins":65,"cls":11,"subj":"Chemistry"}]},{"n":4,"title":"Weekly test","mins":90,"items":[{"label":"Weekly timed test","tag":"Test","task":"Timed chapter test (25 Qs each subject, mixed difficulty) on: p Block (Grp 15-18), Structure of Atom, p Block (Grp 13 & 14), Permutation Combination, Wave Optics, EM Waves, Laws of Motion","mins":90,"cls":0,"subj":"Mixed"}]},{"n":5,"title":"Test analysis","mins":60,"items":[{"label":"Analyse the test","tag":"Test","task":"Classify every mistake (concept / calculation / silly / time); add to error log; redo wrong questions","mins":60,"cls":0,"subj":"Mixed"}]}]},{"date":"2026-10-31","dow":"Sat","type":"sat","note":"Coaching 5:30 to 8:30 pm. School Saturday (about 2 h free): do Block 1 only. No school: Blocks 1 to 3. Blocks 4 and 5 are optional extra time.","total":420,"blocks":[{"n":1,"title":"Physics (fresh-mind block) [must do, even on a school Saturday]","mins":120,"items":[{"label":"Magnetic Effects of Current","tag":"12th \u00b7 Physics","task":"Problem practice (JEE level) (cont.)","mins":75,"cls":12,"subj":"Physics"},{"label":"Magnetic Effects of Current","tag":"12th \u00b7 Physics","task":"PYQs + error log","mins":45,"cls":12,"subj":"Physics"}]},{"n":2,"title":"Chemistry / Maths (12th) [no-school Saturday]","mins":90,"items":[{"label":"Differential Equations","tag":"12th \u00b7 Maths","task":"Finish + PYQs + error log (cont.)","mins":10,"cls":12,"subj":"Maths"},{"label":"Vector Algebra","tag":"12th \u00b7 Maths","task":"Concepts + solved examples","mins":15,"cls":12,"subj":"Maths"},{"label":"Vector Algebra","tag":"12th \u00b7 Maths","task":"Concepts + solved examples","mins":65,"cls":12,"subj":"Maths"}]},{"n":3,"title":"Physics (12th), freed revision time [no-school Saturday]","mins":45,"items":[{"label":"Magnetic Effects of Current","tag":"12th \u00b7 Physics","task":"PYQs + error log (cont.)","mins":45,"cls":12,"subj":"Physics"}]},{"n":4,"title":"11th backlog block [optional]","mins":120,"items":[{"label":"Chemical Bonding","tag":"11th backlog \u00b7 Chemistry","task":"Finish + PYQs + error log","mins":115,"cls":11,"subj":"Chemistry"},{"label":"Quadratic Equation","tag":"11th backlog \u00b7 Maths","task":"Concepts + solved examples","mins":5,"cls":11,"subj":"Maths"}]},{"n":5,"title":"Doubts + weak areas [optional]","mins":45,"items":[{"label":"Doubt clearing","tag":"Revision","task":"Clear the week's doubt list; re-attempt the questions you got wrong in Friday's test","mins":45,"cls":0,"subj":"Mixed"}]}]},{"date":"2026-11-01","dow":"Sun","type":"sun","note":"Coaching day (9 to 6). Only an evening session.","total":90,"blocks":[{"n":1,"title":"11th backlog block","mins":60,"items":[{"label":"Quadratic Equation","tag":"11th backlog \u00b7 Maths","task":"Problem practice (JEE level)","mins":60,"cls":11,"subj":"Maths"}]},{"n":2,"title":"Physics (12th), freed revision time","mins":30,"items":[{"label":"Magnetic Effects of Current","tag":"12th \u00b7 Physics","task":"Finish + PYQs + error log","mins":15,"cls":12,"subj":"Physics"},{"label":"Magnetic Prop. of Matter","tag":"12th \u00b7 Physics","task":"Concepts + solved examples","mins":15,"cls":12,"subj":"Physics"}]}]},{"date":"2026-11-02","dow":"Mon","type":"reg","note":"","total":270,"blocks":[{"n":1,"title":"Physics (fresh-mind block)","mins":90,"items":[{"label":"Magnetic Prop. of Matter","tag":"12th \u00b7 Physics","task":"Concepts + solved examples (cont.)","mins":60,"cls":12,"subj":"Physics"},{"label":"Magnetic Prop. of Matter","tag":"12th \u00b7 Physics","task":"Finish + PYQs + error log","mins":30,"cls":12,"subj":"Physics"}]},{"n":2,"title":"11th backlog block","mins":80,"items":[{"label":"Quadratic Equation","tag":"11th backlog \u00b7 Maths","task":"Problem practice (JEE level) (cont.)","mins":60,"cls":11,"subj":"Maths"},{"label":"Quadratic Equation","tag":"11th backlog \u00b7 Maths","task":"Finish + PYQs + error log","mins":5,"cls":11,"subj":"Maths"},{"label":"Work Power Energy","tag":"11th backlog \u00b7 Physics","task":"Concepts + solved examples","mins":15,"cls":11,"subj":"Physics"}]},{"n":3,"title":"Chemistry / Maths (12th)","mins":70,"items":[{"label":"Vector Algebra","tag":"12th \u00b7 Maths","task":"Concepts + solved examples (cont.)","mins":25,"cls":12,"subj":"Maths"},{"label":"Vector Algebra","tag":"12th \u00b7 Maths","task":"Problem practice (JEE level)","mins":45,"cls":12,"subj":"Maths"}]},{"n":4,"title":"Physics (12th), freed revision time","mins":30,"items":[{"label":"Magnetic Prop. of Matter","tag":"12th \u00b7 Physics","task":"Finish + PYQs + error log (cont.)","mins":30,"cls":12,"subj":"Physics"}]}]},{"date":"2026-11-03","dow":"Tue","type":"reg","note":"","total":270,"blocks":[{"n":1,"title":"Physics (fresh-mind block)","mins":90,"items":[{"label":"Magnetic Prop. of Matter","tag":"12th \u00b7 Physics","task":"Finish + PYQs + error log (cont.)","mins":15,"cls":12,"subj":"Physics"},{"label":"EM Induction","tag":"12th \u00b7 Physics","task":"Concepts + solved examples","mins":15,"cls":12,"subj":"Physics"},{"label":"EM Induction","tag":"12th \u00b7 Physics","task":"Concepts + solved examples","mins":60,"cls":12,"subj":"Physics"}]},{"n":2,"title":"11th backlog block","mins":80,"items":[{"label":"Work Power Energy","tag":"11th backlog \u00b7 Physics","task":"Concepts + solved examples (cont.)","mins":40,"cls":11,"subj":"Physics"},{"label":"Work Power Energy","tag":"11th backlog \u00b7 Physics","task":"Problem practice (JEE level)","mins":40,"cls":11,"subj":"Physics"}]},{"n":3,"title":"Chemistry / Maths (12th)","mins":70,"items":[{"label":"Vector Algebra","tag":"12th \u00b7 Maths","task":"Problem practice (JEE level) (cont.)","mins":45,"cls":12,"subj":"Maths"},{"label":"Vector Algebra","tag":"12th \u00b7 Maths","task":"Problem practice (JEE level)","mins":25,"cls":12,"subj":"Maths"}]},{"n":4,"title":"Physics (12th), freed revision time","mins":30,"items":[{"label":"EM Induction","tag":"12th \u00b7 Physics","task":"Concepts + solved examples (cont.)","mins":30,"cls":12,"subj":"Physics"}]}]},{"date":"2026-11-04","dow":"Wed","type":"reg","note":"","total":270,"blocks":[{"n":1,"title":"Physics (fresh-mind block)","mins":90,"items":[{"label":"EM Induction","tag":"12th \u00b7 Physics","task":"Concepts + solved examples (cont.)","mins":30,"cls":12,"subj":"Physics"},{"label":"EM Induction","tag":"12th \u00b7 Physics","task":"Problem practice (JEE level)","mins":60,"cls":12,"subj":"Physics"}]},{"n":2,"title":"11th backlog block","mins":80,"items":[{"label":"Work Power Energy","tag":"11th backlog \u00b7 Physics","task":"Problem practice (JEE level) (cont.)","mins":40,"cls":11,"subj":"Physics"},{"label":"Work Power Energy","tag":"11th backlog \u00b7 Physics","task":"Finish + PYQs + error log","mins":40,"cls":11,"subj":"Physics"}]},{"n":3,"title":"Chemistry / Maths (12th)","mins":70,"items":[{"label":"Vector Algebra","tag":"12th \u00b7 Maths","task":"Problem practice (JEE level) (cont.)","mins":45,"cls":12,"subj":"Maths"},{"label":"Vector Algebra","tag":"12th \u00b7 Maths","task":"PYQs + error log","mins":25,"cls":12,"subj":"Maths"}]},{"n":4,"title":"Physics (12th), freed revision time","mins":30,"items":[{"label":"EM Induction","tag":"12th \u00b7 Physics","task":"Problem practice (JEE level) (cont.)","mins":30,"cls":12,"subj":"Physics"}]}]},{"date":"2026-11-05","dow":"Thu","type":"reg","note":"","total":270,"blocks":[{"n":1,"title":"Physics (fresh-mind block)","mins":90,"items":[{"label":"EM Induction","tag":"12th \u00b7 Physics","task":"Problem practice (JEE level) (cont.)","mins":30,"cls":12,"subj":"Physics"},{"label":"EM Induction","tag":"12th \u00b7 Physics","task":"Problem practice (JEE level)","mins":60,"cls":12,"subj":"Physics"}]},{"n":2,"title":"11th backlog block","mins":80,"items":[{"label":"Work Power Energy","tag":"11th backlog \u00b7 Physics","task":"Finish + PYQs + error log (cont.)","mins":30,"cls":11,"subj":"Physics"},{"label":"Complex Number","tag":"11th backlog \u00b7 Maths","task":"Concepts + solved examples","mins":10,"cls":11,"subj":"Maths"},{"label":"Complex Number","tag":"11th backlog \u00b7 Maths","task":"Concepts + solved examples","mins":40,"cls":11,"subj":"Maths"}]},{"n":3,"title":"Chemistry / Maths (12th)","mins":70,"items":[{"label":"Vector Algebra","tag":"12th \u00b7 Maths","task":"PYQs + error log (cont.)","mins":45,"cls":12,"subj":"Maths"},{"label":"Vector Algebra","tag":"12th \u00b7 Maths","task":"Finish + PYQs + error log","mins":25,"cls":12,"subj":"Maths"}]},{"n":4,"title":"Physics (12th), freed revision time","mins":30,"items":[{"label":"EM Induction","tag":"12th \u00b7 Physics","task":"Problem practice (JEE level) (cont.)","mins":30,"cls":12,"subj":"Physics"}]}]},{"date":"2026-11-06","dow":"Fri","type":"fri","note":"Trimmed Friday (about 6.0 h): includes the weekly test. If you manage more, add it in the To-do tab.","total":360,"blocks":[{"n":1,"title":"Physics (fresh-mind block)","mins":90,"items":[{"label":"EM Induction","tag":"12th \u00b7 Physics","task":"Finish + PYQs + error log","mins":75,"cls":12,"subj":"Physics"},{"label":"Alternating Current","tag":"12th \u00b7 Physics","task":"Concepts + solved examples","mins":15,"cls":12,"subj":"Physics"}]},{"n":2,"title":"11th backlog block","mins":120,"items":[{"label":"Complex Number","tag":"11th backlog \u00b7 Maths","task":"Concepts + solved examples (cont.)","mins":40,"cls":11,"subj":"Maths"},{"label":"Complex Number","tag":"11th backlog \u00b7 Maths","task":"PYQs + error log","mins":80,"cls":11,"subj":"Maths"}]},{"n":4,"title":"Weekly test","mins":90,"items":[{"label":"Weekly timed test","tag":"Test","task":"Timed chapter test (25 Qs each subject, mixed difficulty) on: Chemical Bonding, Differential Equations, Magnetic Effects of Current, Quadratic Equation, Magnetic Prop. of Matter, Vector Algebra, Work Power Energy, EM Induction","mins":90,"cls":0,"subj":"Mixed"}]},{"n":5,"title":"Test analysis","mins":60,"items":[{"label":"Analyse the test","tag":"Test","task":"Classify every mistake (concept / calculation / silly / time); add to error log; redo wrong questions","mins":60,"cls":0,"subj":"Mixed"}]}]},{"date":"2026-11-07","dow":"Sat","type":"sat","note":"Coaching 5:30 to 8:30 pm. School Saturday (about 2 h free): do Block 1 only. No school: Blocks 1 to 3. Blocks 4 and 5 are optional extra time.","total":420,"blocks":[{"n":1,"title":"Physics (fresh-mind block) [must do, even on a school Saturday]","mins":120,"items":[{"label":"Alternating Current","tag":"12th \u00b7 Physics","task":"Concepts + solved examples","mins":90,"cls":12,"subj":"Physics"},{"label":"Alternating Current","tag":"12th \u00b7 Physics","task":"Problem practice (JEE level)","mins":30,"cls":12,"subj":"Physics"}]},{"n":2,"title":"Chemistry / Maths (12th) [no-school Saturday]","mins":90,"items":[{"label":"Solutions","tag":"12th \u00b7 Chemistry","task":"Concepts + solved examples","mins":65,"cls":12,"subj":"Chemistry"},{"label":"Solutions","tag":"12th \u00b7 Chemistry","task":"Problem practice (JEE level)","mins":25,"cls":12,"subj":"Chemistry"}]},{"n":3,"title":"Physics (12th), freed revision time [no-school Saturday]","mins":45,"items":[{"label":"Alternating Current","tag":"12th \u00b7 Physics","task":"Problem practice (JEE level) (cont.)","mins":45,"cls":12,"subj":"Physics"}]},{"n":4,"title":"11th backlog block [optional]","mins":120,"items":[{"label":"Complex Number","tag":"11th backlog \u00b7 Maths","task":"Finish + PYQs + error log","mins":10,"cls":11,"subj":"Maths"},{"label":"COM, Momentum & Collision","tag":"11th backlog \u00b7 Physics","task":"Concepts + solved examples","mins":110,"cls":11,"subj":"Physics"}]},{"n":5,"title":"Doubts + weak areas [optional]","mins":45,"items":[{"label":"Doubt clearing","tag":"Revision","task":"Clear the week's doubt list; re-attempt the questions you got wrong in Friday's test","mins":45,"cls":0,"subj":"Mixed"}]}]},{"date":"2026-11-08","dow":"Sun","type":"sun","note":"Coaching day (9 to 6). Only an evening session.","total":90,"blocks":[{"n":1,"title":"11th backlog block","mins":60,"items":[{"label":"COM, Momentum & Collision","tag":"11th backlog \u00b7 Physics","task":"Problem practice (JEE level)","mins":60,"cls":11,"subj":"Physics"}]},{"n":2,"title":"Chemistry / Maths (12th), freed revision time","mins":30,"items":[{"label":"Solutions","tag":"12th \u00b7 Chemistry","task":"Problem practice (JEE level) (cont.)","mins":30,"cls":12,"subj":"Chemistry"}]}]},{"date":"2026-11-09","dow":"Mon","type":"reg","note":"","total":270,"blocks":[{"n":1,"title":"Physics (fresh-mind block)","mins":90,"items":[{"label":"Alternating Current","tag":"12th \u00b7 Physics","task":"Problem practice (JEE level) (cont.)","mins":15,"cls":12,"subj":"Physics"},{"label":"Alternating Current","tag":"12th \u00b7 Physics","task":"Finish + PYQs + error log","mins":75,"cls":12,"subj":"Physics"}]},{"n":2,"title":"11th backlog block","mins":80,"items":[{"label":"COM, Momentum & Collision","tag":"11th backlog \u00b7 Physics","task":"Problem practice (JEE level) (cont.)","mins":60,"cls":11,"subj":"Physics"},{"label":"COM, Momentum & Collision","tag":"11th backlog \u00b7 Physics","task":"Finish + PYQs + error log","mins":20,"cls":11,"subj":"Physics"}]},{"n":3,"title":"Chemistry / Maths (12th)","mins":70,"items":[{"label":"Solutions","tag":"12th \u00b7 Chemistry","task":"Problem practice (JEE level) (cont.)","mins":35,"cls":12,"subj":"Chemistry"},{"label":"Solutions","tag":"12th \u00b7 Chemistry","task":"Problem practice (JEE level)","mins":35,"cls":12,"subj":"Chemistry"}]},{"n":4,"title":"Chemistry / Maths (12th), freed revision time","mins":30,"items":[{"label":"Solutions","tag":"12th \u00b7 Chemistry","task":"Problem practice (JEE level) (cont.)","mins":30,"cls":12,"subj":"Chemistry"}]}]},{"date":"2026-11-10","dow":"Tue","type":"reg","note":"","total":270,"blocks":[{"n":1,"title":"Physics (fresh-mind block)","mins":90,"items":[{"label":"Alternating Current","tag":"12th \u00b7 Physics","task":"Finish + PYQs + error log (cont.)","mins":30,"cls":12,"subj":"Physics"},{"label":"Dual Nature of Matter","tag":"12th \u00b7 Physics","task":"Concepts + solved examples","mins":15,"cls":12,"subj":"Physics"},{"label":"Dual Nature of Matter","tag":"12th \u00b7 Physics","task":"Concepts + solved examples","mins":45,"cls":12,"subj":"Physics"}]},{"n":2,"title":"11th backlog block","mins":80,"items":[{"label":"COM, Momentum & Collision","tag":"11th backlog \u00b7 Physics","task":"Finish + PYQs + error log (cont.)","mins":5,"cls":11,"subj":"Physics"},{"label":"General Organic Chemistry","tag":"11th backlog \u00b7 Chemistry","task":"Problem practice (JEE level)","mins":35,"cls":11,"subj":"Chemistry"},{"label":"General Organic Chemistry","tag":"11th backlog \u00b7 Chemistry","task":"Finish + PYQs + error log","mins":40,"cls":11,"subj":"Chemistry"}]},{"n":3,"title":"Chemistry / Maths (12th)","mins":70,"items":[{"label":"Solutions","tag":"12th \u00b7 Chemistry","task":"Problem practice (JEE level) (cont.)","mins":5,"cls":12,"subj":"Chemistry"},{"label":"Solutions","tag":"12th \u00b7 Chemistry","task":"Finish + PYQs + error log","mins":45,"cls":12,"subj":"Chemistry"},{"label":"Statistics","tag":"12th \u00b7 Maths","task":"Concepts + solved examples","mins":20,"cls":12,"subj":"Maths"}]},{"n":4,"title":"Chemistry / Maths (12th), freed revision time","mins":30,"items":[{"label":"Statistics","tag":"12th \u00b7 Maths","task":"Concepts + solved examples (cont.)","mins":5,"cls":12,"subj":"Maths"},{"label":"Statistics","tag":"12th \u00b7 Maths","task":"Problem practice (JEE level)","mins":25,"cls":12,"subj":"Maths"}]}]},{"date":"2026-11-11","dow":"Wed","type":"reg","note":"","total":270,"blocks":[{"n":1,"title":"Physics (fresh-mind block)","mins":90,"items":[{"label":"Dual Nature of Matter","tag":"12th \u00b7 Physics","task":"Concepts + solved examples (cont.)","mins":75,"cls":12,"subj":"Physics"},{"label":"Dual Nature of Matter","tag":"12th \u00b7 Physics","task":"PYQs + error log","mins":15,"cls":12,"subj":"Physics"}]},{"n":2,"title":"11th backlog block","mins":80,"items":[{"label":"General Organic Chemistry","tag":"11th backlog \u00b7 Chemistry","task":"Finish + PYQs + error log (cont.)","mins":40,"cls":11,"subj":"Chemistry"},{"label":"Binomial Theorem","tag":"11th backlog \u00b7 Maths","task":"Concepts + solved examples","mins":40,"cls":11,"subj":"Maths"}]},{"n":3,"title":"Chemistry / Maths (12th)","mins":70,"items":[{"label":"Statistics","tag":"12th \u00b7 Maths","task":"Problem practice (JEE level) (cont.)","mins":45,"cls":12,"subj":"Maths"},{"label":"Statistics","tag":"12th \u00b7 Maths","task":"Finish + PYQs + error log","mins":25,"cls":12,"subj":"Maths"}]},{"n":4,"title":"Chemistry / Maths (12th), freed revision time","mins":30,"items":[{"label":"Statistics","tag":"12th \u00b7 Maths","task":"Finish + PYQs + error log (cont.)","mins":30,"cls":12,"subj":"Maths"}]}]},{"date":"2026-11-12","dow":"Thu","type":"reg","note":"","total":270,"blocks":[{"n":1,"title":"Physics (fresh-mind block)","mins":90,"items":[{"label":"Dual Nature of Matter","tag":"12th \u00b7 Physics","task":"PYQs + error log (cont.)","mins":75,"cls":12,"subj":"Physics"},{"label":"Dual Nature of Matter","tag":"12th \u00b7 Physics","task":"Finish + PYQs + error log","mins":15,"cls":12,"subj":"Physics"}]},{"n":2,"title":"11th backlog block","mins":80,"items":[{"label":"Binomial Theorem","tag":"11th backlog \u00b7 Maths","task":"Concepts + solved examples (cont.)","mins":40,"cls":11,"subj":"Maths"},{"label":"Binomial Theorem","tag":"11th backlog \u00b7 Maths","task":"Finish + PYQs + error log","mins":40,"cls":11,"subj":"Maths"}]},{"n":3,"title":"Chemistry / Maths (12th)","mins":70,"items":[{"label":"Practical Chemistry","tag":"12th \u00b7 Chemistry","task":"Concepts + solved examples","mins":15,"cls":12,"subj":"Chemistry"},{"label":"Practical Chemistry","tag":"12th \u00b7 Chemistry","task":"Problem practice (JEE level)","mins":55,"cls":12,"subj":"Chemistry"}]},{"n":4,"title":"Chemistry / Maths (12th), freed revision time","mins":30,"items":[{"label":"Practical Chemistry","tag":"12th \u00b7 Chemistry","task":"Problem practice (JEE level) (cont.)","mins":30,"cls":12,"subj":"Chemistry"}]}]},{"date":"2026-11-13","dow":"Fri","type":"fri","note":"Trimmed Friday (about 6.0 h): includes the weekly test. If you manage more, add it in the To-do tab.","total":360,"blocks":[{"n":1,"title":"Physics (fresh-mind block)","mins":90,"items":[{"label":"Atomic Physics","tag":"12th \u00b7 Physics","task":"Concepts + solved examples","mins":75,"cls":12,"subj":"Physics"},{"label":"Atomic Physics","tag":"12th \u00b7 Physics","task":"Problem practice (JEE level)","mins":15,"cls":12,"subj":"Physics"}]},{"n":2,"title":"11th backlog block","mins":120,"items":[{"label":"Binomial Theorem","tag":"11th backlog \u00b7 Maths","task":"Finish + PYQs + error log (cont.)","mins":10,"cls":11,"subj":"Maths"},{"label":"Rotational Motion","tag":"11th backlog \u00b7 Physics","task":"Concepts + solved examples","mins":30,"cls":11,"subj":"Physics"},{"label":"Rotational Motion","tag":"11th backlog \u00b7 Physics","task":"Concepts + solved examples","mins":80,"cls":11,"subj":"Physics"}]},{"n":4,"title":"Weekly test","mins":90,"items":[{"label":"Weekly timed test","tag":"Test","task":"Timed chapter test (25 Qs each subject, mixed difficulty) on: Complex Number, Alternating Current, Solutions, COM, Momentum & Collision, Statistics, Dual Nature of Matter, Binomial Theorem","mins":90,"cls":0,"subj":"Mixed"}]},{"n":5,"title":"Test analysis","mins":60,"items":[{"label":"Analyse the test","tag":"Test","task":"Classify every mistake (concept / calculation / silly / time); add to error log; redo wrong questions","mins":60,"cls":0,"subj":"Mixed"}]}]},{"date":"2026-11-14","dow":"Sat","type":"sat","note":"Coaching 5:30 to 8:30 pm. School Saturday (about 2 h free): do Block 1 only. No school: Blocks 1 to 3. Blocks 4 and 5 are optional extra time.","total":420,"blocks":[{"n":1,"title":"Physics (fresh-mind block) [must do, even on a school Saturday]","mins":120,"items":[{"label":"Atomic Physics","tag":"12th \u00b7 Physics","task":"Problem practice (JEE level) (cont.)","mins":75,"cls":12,"subj":"Physics"},{"label":"Atomic Physics","tag":"12th \u00b7 Physics","task":"Finish + PYQs + error log","mins":45,"cls":12,"subj":"Physics"}]},{"n":2,"title":"Chemistry / Maths (12th) [no-school Saturday]","mins":90,"items":[{"label":"Practical Chemistry","tag":"12th \u00b7 Chemistry","task":"Problem practice (JEE level) (cont.)","mins":5,"cls":12,"subj":"Chemistry"},{"label":"Practical Chemistry","tag":"12th \u00b7 Chemistry","task":"Finish + PYQs + error log","mins":45,"cls":12,"subj":"Chemistry"},{"label":"General Organic Chemistry","tag":"11th backlog \u00b7 Chemistry","task":"Concepts + solved examples","mins":25,"cls":11,"subj":"Chemistry"},{"label":"General Organic Chemistry","tag":"11th backlog \u00b7 Chemistry","task":"Concepts + solved examples","mins":15,"cls":11,"subj":"Chemistry"}]},{"n":3,"title":"Chemistry / Maths (12th), freed revision time [no-school Saturday]","mins":45,"items":[{"label":"Practical Chemistry","tag":"12th \u00b7 Chemistry","task":"Finish + PYQs + error log (cont.)","mins":30,"cls":12,"subj":"Chemistry"},{"label":"Probability","tag":"12th \u00b7 Maths","task":"Concepts + solved examples","mins":15,"cls":12,"subj":"Maths"}]},{"n":4,"title":"11th backlog block [optional]","mins":120,"items":[{"label":"Rotational Motion","tag":"11th backlog \u00b7 Physics","task":"Problem practice (JEE level)","mins":120,"cls":11,"subj":"Physics"}]},{"n":5,"title":"Doubts + weak areas [optional]","mins":45,"items":[{"label":"Doubt clearing","tag":"Revision","task":"Clear the week's doubt list; re-attempt the questions you got wrong in Friday's test","mins":45,"cls":0,"subj":"Mixed"}]}]},{"date":"2026-11-15","dow":"Sun","type":"sun","note":"Coaching day (9 to 6). Only an evening session.","total":90,"blocks":[{"n":1,"title":"11th backlog block","mins":60,"items":[{"label":"Rotational Motion","tag":"11th backlog \u00b7 Physics","task":"PYQs + error log","mins":60,"cls":11,"subj":"Physics"}]},{"n":2,"title":"Chemistry / Maths (12th), freed revision time","mins":30,"items":[{"label":"Probability","tag":"12th \u00b7 Maths","task":"Concepts + solved examples","mins":30,"cls":12,"subj":"Maths"}]}]},{"date":"2026-11-16","dow":"Mon","type":"reg","note":"","total":270,"blocks":[{"n":1,"title":"Physics (fresh-mind block)","mins":90,"items":[{"label":"Atomic Physics","tag":"12th \u00b7 Physics","task":"Finish + PYQs + error log (cont.)","mins":30,"cls":12,"subj":"Physics"},{"label":"Nuclear Physics","tag":"12th \u00b7 Physics","task":"Concepts + solved examples","mins":15,"cls":12,"subj":"Physics"},{"label":"Nuclear Physics","tag":"12th \u00b7 Physics","task":"Problem practice (JEE level)","mins":45,"cls":12,"subj":"Physics"}]},{"n":2,"title":"11th backlog block","mins":80,"items":[{"label":"Rotational Motion","tag":"11th backlog \u00b7 Physics","task":"PYQs + error log (cont.)","mins":60,"cls":11,"subj":"Physics"},{"label":"Rotational Motion","tag":"11th backlog \u00b7 Physics","task":"Finish + PYQs + error log","mins":5,"cls":11,"subj":"Physics"},{"label":"Straight Lines","tag":"11th backlog \u00b7 Maths","task":"Concepts + solved examples","mins":15,"cls":11,"subj":"Maths"}]},{"n":3,"title":"Chemistry / Maths (12th)","mins":70,"items":[{"label":"General Organic Chemistry","tag":"11th backlog \u00b7 Chemistry","task":"Concepts + solved examples (cont.)","mins":70,"cls":11,"subj":"Chemistry"}]},{"n":4,"title":"Chemistry / Maths (12th), freed revision time","mins":30,"items":[{"label":"Probability","tag":"12th \u00b7 Maths","task":"Concepts + solved examples (cont.)","mins":30,"cls":12,"subj":"Maths"}]}]},{"date":"2026-11-17","dow":"Tue","type":"reg","note":"","total":270,"blocks":[{"n":1,"title":"Physics (fresh-mind block)","mins":90,"items":[{"label":"Nuclear Physics","tag":"12th \u00b7 Physics","task":"Problem practice (JEE level) (cont.)","mins":75,"cls":12,"subj":"Physics"},{"label":"Nuclear Physics","tag":"12th \u00b7 Physics","task":"Finish + PYQs + error log","mins":15,"cls":12,"subj":"Physics"}]},{"n":2,"title":"11th backlog block","mins":80,"items":[{"label":"Straight Lines","tag":"11th backlog \u00b7 Maths","task":"Concepts + solved examples (cont.)","mins":40,"cls":11,"subj":"Maths"},{"label":"Straight Lines","tag":"11th backlog \u00b7 Maths","task":"Problem practice (JEE level)","mins":40,"cls":11,"subj":"Maths"}]},{"n":3,"title":"Chemistry / Maths (12th)","mins":70,"items":[{"label":"General Organic Chemistry","tag":"11th backlog \u00b7 Chemistry","task":"Concepts + solved examples (cont.)","mins":5,"cls":11,"subj":"Chemistry"},{"label":"Probability","tag":"12th \u00b7 Maths","task":"Concepts + solved examples (cont.)","mins":10,"cls":12,"subj":"Maths"},{"label":"Probability","tag":"12th \u00b7 Maths","task":"Problem practice (JEE level)","mins":55,"cls":12,"subj":"Maths"}]},{"n":4,"title":"Chemistry / Maths (12th), freed revision time","mins":30,"items":[{"label":"Probability","tag":"12th \u00b7 Maths","task":"Problem practice (JEE level) (cont.)","mins":15,"cls":12,"subj":"Maths"},{"label":"Probability","tag":"12th \u00b7 Maths","task":"Problem practice (JEE level)","mins":15,"cls":12,"subj":"Maths"}]}]},{"date":"2026-11-18","dow":"Wed","type":"reg","note":"","total":270,"blocks":[{"n":1,"title":"Physics (fresh-mind block)","mins":90,"items":[{"label":"Nuclear Physics","tag":"12th \u00b7 Physics","task":"Finish + PYQs + error log (cont.)","mins":60,"cls":12,"subj":"Physics"},{"label":"Semiconductors","tag":"12th \u00b7 Physics","task":"Concepts + solved examples","mins":30,"cls":12,"subj":"Physics"}]},{"n":2,"title":"11th backlog block","mins":80,"items":[{"label":"Straight Lines","tag":"11th backlog \u00b7 Maths","task":"Problem practice (JEE level) (cont.)","mins":40,"cls":11,"subj":"Maths"},{"label":"Straight Lines","tag":"11th backlog \u00b7 Maths","task":"Finish + PYQs + error log","mins":40,"cls":11,"subj":"Maths"}]},{"n":3,"title":"Chemistry / Maths (12th)","mins":70,"items":[{"label":"Probability","tag":"12th \u00b7 Maths","task":"Problem practice (JEE level) (cont.)","mins":55,"cls":12,"subj":"Maths"},{"label":"Probability","tag":"12th \u00b7 Maths","task":"PYQs + error log","mins":15,"cls":12,"subj":"Maths"}]},{"n":4,"title":"Chemistry / Maths (12th), freed revision time","mins":30,"items":[{"label":"Probability","tag":"12th \u00b7 Maths","task":"PYQs + error log (cont.)","mins":30,"cls":12,"subj":"Maths"}]}]},{"date":"2026-11-19","dow":"Thu","type":"reg","note":"","total":270,"blocks":[{"n":1,"title":"Physics (fresh-mind block)","mins":90,"items":[{"label":"Semiconductors","tag":"12th \u00b7 Physics","task":"Concepts + solved examples (cont.)","mins":15,"cls":12,"subj":"Physics"},{"label":"Semiconductors","tag":"12th \u00b7 Physics","task":"Problem practice (JEE level)","mins":75,"cls":12,"subj":"Physics"}]},{"n":2,"title":"11th backlog block","mins":80,"items":[{"label":"Straight Lines","tag":"11th backlog \u00b7 Maths","task":"Finish + PYQs + error log (cont.)","mins":5,"cls":11,"subj":"Maths"},{"label":"Hydrocarbons","tag":"11th backlog \u00b7 Chemistry","task":"Concepts + solved examples","mins":35,"cls":11,"subj":"Chemistry"},{"label":"Gravitation","tag":"11th backlog \u00b7 Physics","task":"Problem practice (JEE level)","mins":40,"cls":11,"subj":"Physics"}]},{"n":3,"title":"Chemistry / Maths (12th)","mins":70,"items":[{"label":"Probability","tag":"12th \u00b7 Maths","task":"PYQs + error log (cont.)","mins":25,"cls":12,"subj":"Maths"},{"label":"Probability","tag":"12th \u00b7 Maths","task":"Finish + PYQs + error log","mins":45,"cls":12,"subj":"Maths"}]},{"n":4,"title":"Chemistry / Maths (12th), freed revision time","mins":30,"items":[{"label":"Probability","tag":"12th \u00b7 Maths","task":"Finish + PYQs + error log (cont.)","mins":20,"cls":12,"subj":"Maths"},{"label":"Aldehydes & Ketones","tag":"12th \u00b7 Chemistry","task":"Concepts + solved examples","mins":10,"cls":12,"subj":"Chemistry"}]}]},{"date":"2026-11-20","dow":"Fri","type":"fri","note":"Trimmed Friday (about 6.0 h): includes the weekly test. If you manage more, add it in the To-do tab.","total":360,"blocks":[{"n":1,"title":"Physics (fresh-mind block)","mins":90,"items":[{"label":"Semiconductors","tag":"12th \u00b7 Physics","task":"Problem practice (JEE level) (cont.)","mins":15,"cls":12,"subj":"Physics"},{"label":"Semiconductors","tag":"12th \u00b7 Physics","task":"Problem practice (JEE level)","mins":75,"cls":12,"subj":"Physics"}]},{"n":2,"title":"11th backlog block","mins":120,"items":[{"label":"Gravitation","tag":"11th backlog \u00b7 Physics","task":"Problem practice (JEE level) (cont.)","mins":40,"cls":11,"subj":"Physics"},{"label":"Mech. Prop. of Solids","tag":"11th backlog \u00b7 Physics","task":"Finish + PYQs + error log","mins":40,"cls":11,"subj":"Physics"},{"label":"Hydrocarbons","tag":"11th backlog \u00b7 Chemistry","task":"Concepts + solved examples","mins":40,"cls":11,"subj":"Chemistry"}]},{"n":4,"title":"Weekly test","mins":90,"items":[{"label":"Weekly timed test","tag":"Test","task":"Timed chapter test (25 Qs each subject, mixed difficulty) on: Practical Chemistry, Atomic Physics, Rotational Motion, General Organic Chemistry, Nuclear Physics, Probability, Straight Lines","mins":90,"cls":0,"subj":"Mixed"}]},{"n":5,"title":"Test analysis","mins":60,"items":[{"label":"Analyse the test","tag":"Test","task":"Classify every mistake (concept / calculation / silly / time); add to error log; redo wrong questions","mins":60,"cls":0,"subj":"Mixed"}]}]},{"date":"2026-11-21","dow":"Sat","type":"sat","note":"Coaching 5:30 to 8:30 pm. School Saturday (about 2 h free): do Block 1 only. No school: Blocks 1 to 3. Blocks 4 and 5 are optional extra time.","total":405,"blocks":[{"n":1,"title":"Physics (fresh-mind block) [must do, even on a school Saturday]","mins":105,"items":[{"label":"Semiconductors","tag":"12th \u00b7 Physics","task":"Problem practice (JEE level) (cont.)","mins":15,"cls":12,"subj":"Physics"},{"label":"Semiconductors","tag":"12th \u00b7 Physics","task":"Finish + PYQs + error log","mins":45,"cls":12,"subj":"Physics"},{"label":"Gravitation","tag":"11th backlog \u00b7 Physics","task":"Concepts + solved examples","mins":45,"cls":11,"subj":"Physics"}]},{"n":2,"title":"Chemistry / Maths (12th) [no-school Saturday]","mins":90,"items":[{"label":"Aldehydes & Ketones","tag":"12th \u00b7 Chemistry","task":"Concepts + solved examples (cont.)","mins":60,"cls":12,"subj":"Chemistry"},{"label":"Aldehydes & Ketones","tag":"12th \u00b7 Chemistry","task":"Concepts + solved examples","mins":30,"cls":12,"subj":"Chemistry"}]},{"n":3,"title":"Chemistry / Maths (12th), freed revision time [no-school Saturday]","mins":45,"items":[{"label":"Aldehydes & Ketones","tag":"12th \u00b7 Chemistry","task":"Concepts + solved examples (cont.)","mins":40,"cls":12,"subj":"Chemistry"},{"label":"Aldehydes & Ketones","tag":"12th \u00b7 Chemistry","task":"Problem practice (JEE level)","mins":5,"cls":12,"subj":"Chemistry"}]},{"n":4,"title":"11th backlog block [optional]","mins":120,"items":[{"label":"Mech. Prop. of Fluids","tag":"11th backlog \u00b7 Physics","task":"Finish + PYQs + error log","mins":60,"cls":11,"subj":"Physics"},{"label":"Hydrocarbons","tag":"11th backlog \u00b7 Chemistry","task":"Problem practice (JEE level)","mins":60,"cls":11,"subj":"Chemistry"}]},{"n":5,"title":"Doubts + weak areas [optional]","mins":45,"items":[{"label":"Doubt clearing","tag":"Revision","task":"Clear the week's doubt list; re-attempt the questions you got wrong in Friday's test","mins":45,"cls":0,"subj":"Mixed"}]}]},{"date":"2026-11-22","dow":"Sun","type":"sun","note":"Coaching day (9 to 6). Only an evening session.","total":90,"blocks":[{"n":1,"title":"11th backlog block","mins":60,"items":[{"label":"Thermal Prop. of Matter","tag":"11th backlog \u00b7 Physics","task":"Finish + PYQs + error log","mins":10,"cls":11,"subj":"Physics"},{"label":"Hydrocarbons","tag":"11th backlog \u00b7 Chemistry","task":"Finish + PYQs + error log","mins":45,"cls":11,"subj":"Chemistry"},{"label":"Circle","tag":"11th backlog \u00b7 Maths","task":"Concepts + solved examples","mins":5,"cls":11,"subj":"Maths"}]},{"n":2,"title":"Chemistry / Maths (12th), freed revision time","mins":30,"items":[{"label":"Aldehydes & Ketones","tag":"12th \u00b7 Chemistry","task":"Problem practice (JEE level) (cont.)","mins":30,"cls":12,"subj":"Chemistry"}]}]},{"date":"2026-11-23","dow":"Mon","type":"reg","note":"","total":270,"blocks":[{"n":1,"title":"Physics (fresh-mind block)","mins":90,"items":[{"label":"Gravitation","tag":"11th backlog \u00b7 Physics","task":"Finish + PYQs + error log","mins":30,"cls":11,"subj":"Physics"},{"label":"Mech. Prop. of Solids","tag":"11th backlog \u00b7 Physics","task":"Concepts + solved examples","mins":60,"cls":11,"subj":"Physics"}]},{"n":2,"title":"11th backlog block","mins":80,"items":[{"label":"Circle","tag":"11th backlog \u00b7 Maths","task":"Concepts + solved examples (cont.)","mins":60,"cls":11,"subj":"Maths"},{"label":"Circle","tag":"11th backlog \u00b7 Maths","task":"Problem practice (JEE level)","mins":20,"cls":11,"subj":"Maths"}]},{"n":3,"title":"Chemistry / Maths (12th)","mins":70,"items":[{"label":"Aldehydes & Ketones","tag":"12th \u00b7 Chemistry","task":"Problem practice (JEE level) (cont.)","mins":35,"cls":12,"subj":"Chemistry"},{"label":"Aldehydes & Ketones","tag":"12th \u00b7 Chemistry","task":"Problem practice (JEE level)","mins":35,"cls":12,"subj":"Chemistry"}]},{"n":4,"title":"Chemistry / Maths (12th), freed revision time","mins":30,"items":[{"label":"Aldehydes & Ketones","tag":"12th \u00b7 Chemistry","task":"Problem practice (JEE level) (cont.)","mins":30,"cls":12,"subj":"Chemistry"}]}]},{"date":"2026-11-24","dow":"Tue","type":"reg","note":"","total":270,"blocks":[{"n":1,"title":"Physics (fresh-mind block)","mins":90,"items":[{"label":"Mech. Prop. of Fluids","tag":"11th backlog \u00b7 Physics","task":"Concepts + solved examples","mins":90,"cls":11,"subj":"Physics"}]},{"n":2,"title":"11th backlog block","mins":80,"items":[{"label":"Circle","tag":"11th backlog \u00b7 Maths","task":"Problem practice (JEE level) (cont.)","mins":40,"cls":11,"subj":"Maths"},{"label":"Kinetic Theory of Gases","tag":"11th backlog \u00b7 Physics","task":"Finish + PYQs + error log","mins":40,"cls":11,"subj":"Physics"}]},{"n":3,"title":"Chemistry / Maths (12th)","mins":70,"items":[{"label":"Aldehydes & Ketones","tag":"12th \u00b7 Chemistry","task":"Problem practice (JEE level) (cont.)","mins":5,"cls":12,"subj":"Chemistry"},{"label":"Aldehydes & Ketones","tag":"12th \u00b7 Chemistry","task":"Finish + PYQs + error log","mins":65,"cls":12,"subj":"Chemistry"}]},{"n":4,"title":"Chemistry / Maths (12th), freed revision time","mins":30,"items":[{"label":"Aldehydes & Ketones","tag":"12th \u00b7 Chemistry","task":"Finish + PYQs + error log (cont.)","mins":15,"cls":12,"subj":"Chemistry"},{"label":"Carboxylic Acid Derivatives","tag":"12th \u00b7 Chemistry","task":"Concepts + solved examples","mins":10,"cls":12,"subj":"Chemistry"},{"label":"Carboxylic Acid Derivatives","tag":"12th \u00b7 Chemistry","task":"Concepts + solved examples","mins":5,"cls":12,"subj":"Chemistry"}]}]},{"date":"2026-11-25","dow":"Wed","type":"reg","note":"","total":270,"blocks":[{"n":1,"title":"Physics (fresh-mind block)","mins":90,"items":[{"label":"Mech. Prop. of Fluids","tag":"11th backlog \u00b7 Physics","task":"Concepts + solved examples (cont.)","mins":30,"cls":11,"subj":"Physics"},{"label":"Thermal Prop. of Matter","tag":"11th backlog \u00b7 Physics","task":"Concepts + solved examples","mins":60,"cls":11,"subj":"Physics"}]},{"n":2,"title":"11th backlog block","mins":80,"items":[{"label":"Circle","tag":"11th backlog \u00b7 Maths","task":"Finish + PYQs + error log","mins":30,"cls":11,"subj":"Maths"},{"label":"Periodicity in Properties","tag":"11th backlog \u00b7 Chemistry","task":"Concepts + solved examples","mins":10,"cls":11,"subj":"Chemistry"},{"label":"Thermodynamics (Physics)","tag":"11th backlog \u00b7 Physics","task":"Problem practice (JEE level)","mins":40,"cls":11,"subj":"Physics"}]},{"n":3,"title":"Chemistry / Maths (12th)","mins":70,"items":[{"label":"Carboxylic Acid Derivatives","tag":"12th \u00b7 Chemistry","task":"Concepts + solved examples (cont.)","mins":70,"cls":12,"subj":"Chemistry"}]},{"n":4,"title":"Chemistry / Maths (12th), freed revision time","mins":30,"items":[{"label":"Carboxylic Acid Derivatives","tag":"12th \u00b7 Chemistry","task":"Concepts + solved examples (cont.)","mins":15,"cls":12,"subj":"Chemistry"},{"label":"Carboxylic Acid Derivatives","tag":"12th \u00b7 Chemistry","task":"PYQs + error log","mins":15,"cls":12,"subj":"Chemistry"}]}]},{"date":"2026-11-26","dow":"Thu","type":"reg","note":"","total":270,"blocks":[{"n":1,"title":"Physics (fresh-mind block)","mins":90,"items":[{"label":"Thermal Prop. of Matter","tag":"11th backlog \u00b7 Physics","task":"Concepts + solved examples (cont.)","mins":60,"cls":11,"subj":"Physics"},{"label":"Kinetic Theory of Gases","tag":"11th backlog \u00b7 Physics","task":"Concepts + solved examples","mins":30,"cls":11,"subj":"Physics"}]},{"n":2,"title":"11th backlog block","mins":80,"items":[{"label":"Thermodynamics (Physics)","tag":"11th backlog \u00b7 Physics","task":"Problem practice (JEE level) (cont.)","mins":40,"cls":11,"subj":"Physics"},{"label":"Oscillations","tag":"11th backlog \u00b7 Physics","task":"Problem practice (JEE level)","mins":40,"cls":11,"subj":"Physics"}]},{"n":3,"title":"Chemistry / Maths (12th)","mins":70,"items":[{"label":"Carboxylic Acid Derivatives","tag":"12th \u00b7 Chemistry","task":"PYQs + error log (cont.)","mins":55,"cls":12,"subj":"Chemistry"},{"label":"Carboxylic Acid Derivatives","tag":"12th \u00b7 Chemistry","task":"Finish + PYQs + error log","mins":10,"cls":12,"subj":"Chemistry"},{"label":"Three Dimensional Geometry","tag":"12th \u00b7 Maths","task":"Concepts + solved examples","mins":5,"cls":12,"subj":"Maths"}]},{"n":4,"title":"Chemistry / Maths (12th), freed revision time","mins":30,"items":[{"label":"Three Dimensional Geometry","tag":"12th \u00b7 Maths","task":"Concepts + solved examples (cont.)","mins":30,"cls":12,"subj":"Maths"}]}]},{"date":"2026-11-27","dow":"Fri","type":"fri","note":"Trimmed Friday (about 6.5 h): includes the weekly test. If you manage more, add it in the To-do tab.","total":390,"blocks":[{"n":1,"title":"Physics (fresh-mind block)","mins":120,"items":[{"label":"Kinetic Theory of Gases","tag":"11th backlog \u00b7 Physics","task":"Concepts + solved examples (cont.)","mins":60,"cls":11,"subj":"Physics"},{"label":"Thermodynamics (Physics)","tag":"11th backlog \u00b7 Physics","task":"Concepts + solved examples","mins":60,"cls":11,"subj":"Physics"}]},{"n":2,"title":"11th backlog block","mins":120,"items":[{"label":"Oscillations","tag":"11th backlog \u00b7 Physics","task":"Problem practice (JEE level) (cont.)","mins":40,"cls":11,"subj":"Physics"},{"label":"Waves and Sound","tag":"11th backlog \u00b7 Physics","task":"Concepts + solved examples","mins":80,"cls":11,"subj":"Physics"}]},{"n":4,"title":"Weekly test","mins":90,"items":[{"label":"Weekly timed test","tag":"Test","task":"Timed chapter test (25 Qs each subject, mixed difficulty) on: Semiconductors, Hydrocarbons, Gravitation, Mech. Prop. of Solids, Aldehydes & Ketones, Mech. Prop. of Fluids, Circle, Carboxylic Acid Derivatives, Thermal Prop. of Matter, Kinetic Theory of Gases","mins":90,"cls":0,"subj":"Mixed"}]},{"n":5,"title":"Test analysis","mins":60,"items":[{"label":"Analyse the test","tag":"Test","task":"Classify every mistake (concept / calculation / silly / time); add to error log; redo wrong questions","mins":60,"cls":0,"subj":"Mixed"}]}]},{"date":"2026-11-28","dow":"Sat","type":"sat","note":"Coaching 5:30 to 8:30 pm. School Saturday (about 2 h free): do Block 1 only. No school: Blocks 1 to 3. Blocks 4 and 5 are optional extra time.","total":420,"blocks":[{"n":1,"title":"Physics (fresh-mind block) [must do, even on a school Saturday]","mins":120,"items":[{"label":"Thermodynamics (Physics)","tag":"11th backlog \u00b7 Physics","task":"Concepts + solved examples (cont.)","mins":30,"cls":11,"subj":"Physics"},{"label":"Thermodynamics (Physics)","tag":"11th backlog \u00b7 Physics","task":"Finish + PYQs + error log","mins":35,"cls":11,"subj":"Physics"},{"label":"Oscillations","tag":"11th backlog \u00b7 Physics","task":"Concepts + solved examples","mins":55,"cls":11,"subj":"Physics"}]},{"n":2,"title":"Chemistry / Maths (12th) [no-school Saturday]","mins":90,"items":[{"label":"Three Dimensional Geometry","tag":"12th \u00b7 Maths","task":"Concepts + solved examples (cont.)","mins":25,"cls":12,"subj":"Maths"},{"label":"Three Dimensional Geometry","tag":"12th \u00b7 Maths","task":"Concepts + solved examples","mins":65,"cls":12,"subj":"Maths"}]},{"n":3,"title":"Chemistry / Maths (12th), freed revision time [no-school Saturday]","mins":45,"items":[{"label":"Three Dimensional Geometry","tag":"12th \u00b7 Maths","task":"Concepts + solved examples (cont.)","mins":5,"cls":12,"subj":"Maths"},{"label":"Three Dimensional Geometry","tag":"12th \u00b7 Maths","task":"Problem practice (JEE level)","mins":40,"cls":12,"subj":"Maths"}]},{"n":4,"title":"11th backlog block [optional]","mins":120,"items":[{"label":"Periodicity in Properties","tag":"11th backlog \u00b7 Chemistry","task":"Finish + PYQs + error log","mins":75,"cls":11,"subj":"Chemistry"},{"label":"Redox Reactions","tag":"11th backlog \u00b7 Chemistry","task":"Concepts + solved examples","mins":45,"cls":11,"subj":"Chemistry"}]},{"n":5,"title":"Doubts + weak areas [optional]","mins":45,"items":[{"label":"Doubt clearing","tag":"Revision","task":"Clear the week's doubt list; re-attempt the questions you got wrong in Friday's test","mins":45,"cls":0,"subj":"Mixed"}]}]},{"date":"2026-11-29","dow":"Sun","type":"sun","note":"Coaching day (9 to 6). Only an evening session.","total":90,"blocks":[{"n":1,"title":"11th backlog block","mins":60,"items":[{"label":"Sequences and Series","tag":"11th backlog \u00b7 Maths","task":"Finish + PYQs + error log","mins":60,"cls":11,"subj":"Maths"}]},{"n":2,"title":"Chemistry / Maths (12th), freed revision time","mins":30,"items":[{"label":"Three Dimensional Geometry","tag":"12th \u00b7 Maths","task":"Problem practice (JEE level) (cont.)","mins":30,"cls":12,"subj":"Maths"}]}]},{"date":"2026-11-30","dow":"Mon","type":"reg","note":"","total":270,"blocks":[{"n":1,"title":"Physics (fresh-mind block)","mins":90,"items":[{"label":"Oscillations","tag":"11th backlog \u00b7 Physics","task":"Finish + PYQs + error log","mins":70,"cls":11,"subj":"Physics"},{"label":"Waves and Sound","tag":"11th backlog \u00b7 Physics","task":"Concepts + solved examples","mins":20,"cls":11,"subj":"Physics"}]},{"n":2,"title":"11th backlog block","mins":80,"items":[{"label":"Sequences and Series","tag":"11th backlog \u00b7 Maths","task":"Finish + PYQs + error log (cont.)","mins":35,"cls":11,"subj":"Maths"},{"label":"Trigonometric Equations","tag":"11th backlog \u00b7 Maths","task":"Concepts + solved examples","mins":25,"cls":11,"subj":"Maths"},{"label":"Trigonometric Equations","tag":"11th backlog \u00b7 Maths","task":"Finish + PYQs + error log","mins":20,"cls":11,"subj":"Maths"}]},{"n":3,"title":"Chemistry / Maths (12th)","mins":70,"items":[{"label":"Three Dimensional Geometry","tag":"12th \u00b7 Maths","task":"Problem practice (JEE level)","mins":70,"cls":12,"subj":"Maths"}]},{"n":4,"title":"Chemistry / Maths (12th), freed revision time","mins":30,"items":[{"label":"Three Dimensional Geometry","tag":"12th \u00b7 Maths","task":"Problem practice (JEE level) (cont.)","mins":20,"cls":12,"subj":"Maths"},{"label":"Three Dimensional Geometry","tag":"12th \u00b7 Maths","task":"PYQs + error log","mins":10,"cls":12,"subj":"Maths"}]}]},{"date":"2026-12-01","dow":"Tue","type":"reg","note":"","total":270,"blocks":[{"n":1,"title":"Physics (fresh-mind block)","mins":90,"items":[{"label":"Waves and Sound","tag":"11th backlog \u00b7 Physics","task":"Finish + PYQs + error log","mins":90,"cls":11,"subj":"Physics"}]},{"n":2,"title":"11th backlog block","mins":80,"items":[{"label":"Trigonometric Equations","tag":"11th backlog \u00b7 Maths","task":"Finish + PYQs + error log (cont.)","mins":30,"cls":11,"subj":"Maths"},{"label":"Thermodynamics (Chemistry)","tag":"11th backlog \u00b7 Chemistry","task":"Concepts + solved examples","mins":10,"cls":11,"subj":"Chemistry"},{"label":"Thermodynamics (Chemistry)","tag":"11th backlog \u00b7 Chemistry","task":"Finish + PYQs + error log","mins":40,"cls":11,"subj":"Chemistry"}]},{"n":3,"title":"Chemistry / Maths (12th)","mins":70,"items":[{"label":"Three Dimensional Geometry","tag":"12th \u00b7 Maths","task":"PYQs + error log (cont.)","mins":70,"cls":12,"subj":"Maths"}]},{"n":4,"title":"Chemistry / Maths (12th), freed revision time","mins":30,"items":[{"label":"Three Dimensional Geometry","tag":"12th \u00b7 Maths","task":"PYQs + error log (cont.)","mins":10,"cls":12,"subj":"Maths"},{"label":"Three Dimensional Geometry","tag":"12th \u00b7 Maths","task":"Finish + PYQs + error log","mins":20,"cls":12,"subj":"Maths"}]}]},{"date":"2026-12-02","dow":"Wed","type":"reg","note":"","total":270,"blocks":[{"n":1,"title":"Physics (fresh-mind block)","mins":90,"items":[{"label":"Waves and Sound","tag":"11th backlog \u00b7 Physics","task":"Finish + PYQs + error log (cont.)","mins":15,"cls":11,"subj":"Physics"},{"label":"Periodicity in Properties","tag":"11th backlog \u00b7 Chemistry","task":"Concepts + solved examples","mins":15,"cls":11,"subj":"Chemistry"},{"label":"Redox Reactions","tag":"11th backlog \u00b7 Chemistry","task":"Finish + PYQs + error log","mins":60,"cls":11,"subj":"Chemistry"}]},{"n":2,"title":"11th backlog block","mins":80,"items":[{"label":"Thermodynamics (Chemistry)","tag":"11th backlog \u00b7 Chemistry","task":"Finish + PYQs + error log (cont.)","mins":40,"cls":11,"subj":"Chemistry"},{"label":"Chemical Equilibrium","tag":"11th backlog \u00b7 Chemistry","task":"Finish + PYQs + error log","mins":25,"cls":11,"subj":"Chemistry"},{"label":"Parabola","tag":"11th backlog \u00b7 Maths","task":"Concepts + solved examples","mins":15,"cls":11,"subj":"Maths"}]},{"n":3,"title":"Chemistry / Maths (12th)","mins":70,"items":[{"label":"Three Dimensional Geometry","tag":"12th \u00b7 Maths","task":"Finish + PYQs + error log (cont.)","mins":20,"cls":12,"subj":"Maths"},{"label":"Amines","tag":"12th \u00b7 Chemistry","task":"Concepts + solved examples","mins":30,"cls":12,"subj":"Chemistry"},{"label":"Amines","tag":"12th \u00b7 Chemistry","task":"Concepts + solved examples","mins":20,"cls":12,"subj":"Chemistry"}]},{"n":4,"title":"Chemistry / Maths (12th), freed revision time","mins":30,"items":[{"label":"Amines","tag":"12th \u00b7 Chemistry","task":"Concepts + solved examples (cont.)","mins":30,"cls":12,"subj":"Chemistry"}]}]},{"date":"2026-12-03","dow":"Thu","type":"reg","note":"","total":270,"blocks":[{"n":1,"title":"Physics (fresh-mind block)","mins":90,"items":[{"label":"Redox Reactions","tag":"11th backlog \u00b7 Chemistry","task":"Finish + PYQs + error log (cont.)","mins":25,"cls":11,"subj":"Chemistry"},{"label":"Sequences and Series","tag":"11th backlog \u00b7 Maths","task":"Concepts + solved examples","mins":35,"cls":11,"subj":"Maths"},{"label":"Thermodynamics (Chemistry)","tag":"11th backlog \u00b7 Chemistry","task":"Concepts + solved examples","mins":30,"cls":11,"subj":"Chemistry"}]},{"n":2,"title":"11th backlog block","mins":80,"items":[{"label":"Parabola","tag":"11th backlog \u00b7 Maths","task":"Concepts + solved examples (cont.)","mins":40,"cls":11,"subj":"Maths"},{"label":"Ionic Equilibrium","tag":"11th backlog \u00b7 Chemistry","task":"Finish + PYQs + error log","mins":20,"cls":11,"subj":"Chemistry"},{"label":"Parabola","tag":"11th backlog \u00b7 Maths","task":"Problem practice (JEE level)","mins":20,"cls":11,"subj":"Maths"}]},{"n":3,"title":"Chemistry / Maths (12th)","mins":70,"items":[{"label":"Amines","tag":"12th \u00b7 Chemistry","task":"Concepts + solved examples (cont.)","mins":20,"cls":12,"subj":"Chemistry"},{"label":"Amines","tag":"12th \u00b7 Chemistry","task":"Problem practice (JEE level)","mins":50,"cls":12,"subj":"Chemistry"}]},{"n":4,"title":"Chemistry / Maths (12th), freed revision time","mins":30,"items":[{"label":"Amines","tag":"12th \u00b7 Chemistry","task":"Problem practice (JEE level) (cont.)","mins":20,"cls":12,"subj":"Chemistry"},{"label":"Amines","tag":"12th \u00b7 Chemistry","task":"Finish + PYQs + error log","mins":10,"cls":12,"subj":"Chemistry"}]}]},{"date":"2026-12-04","dow":"Fri","type":"fri","note":"Trimmed Friday (about 6.5 h): includes the weekly test. If you manage more, add it in the To-do tab.","total":390,"blocks":[{"n":1,"title":"Physics (fresh-mind block)","mins":120,"items":[{"label":"Thermodynamics (Chemistry)","tag":"11th backlog \u00b7 Chemistry","task":"Concepts + solved examples (cont.)","mins":60,"cls":11,"subj":"Chemistry"},{"label":"Chemical Equilibrium","tag":"11th backlog \u00b7 Chemistry","task":"Problem practice (JEE level)","mins":60,"cls":11,"subj":"Chemistry"}]},{"n":2,"title":"11th backlog block","mins":120,"items":[{"label":"Parabola","tag":"11th backlog \u00b7 Maths","task":"Problem practice (JEE level) (cont.)","mins":40,"cls":11,"subj":"Maths"},{"label":"Ellipse","tag":"11th backlog \u00b7 Maths","task":"Finish + PYQs + error log","mins":55,"cls":11,"subj":"Maths"},{"label":"Hyperbola","tag":"11th backlog \u00b7 Maths","task":"Concepts + solved examples","mins":25,"cls":11,"subj":"Maths"}]},{"n":4,"title":"Weekly test","mins":90,"items":[{"label":"Weekly timed test","tag":"Test","task":"Timed chapter test (25 Qs each subject, mixed difficulty) on: Thermodynamics (Physics), Oscillations, Trigonometric Equations, Three Dimensional Geometry, Waves and Sound, Periodicity in Properties, Redox Reactions, Sequences and Series, Thermodynamics (Chemistry)","mins":90,"cls":0,"subj":"Mixed"}]},{"n":5,"title":"Test analysis","mins":60,"items":[{"label":"Analyse the test","tag":"Test","task":"Classify every mistake (concept / calculation / silly / time); add to error log; redo wrong questions","mins":60,"cls":0,"subj":"Mixed"}]}]},{"date":"2026-12-05","dow":"Sat","type":"sat","note":"Coaching 5:30 to 8:30 pm. School Saturday (about 2 h free): do Block 1 only. No school: Blocks 1 to 3. Blocks 4 and 5 are optional extra time.","total":420,"blocks":[{"n":1,"title":"Physics (fresh-mind block) [must do, even on a school Saturday]","mins":120,"items":[{"label":"Chemical Equilibrium","tag":"11th backlog \u00b7 Chemistry","task":"Problem practice (JEE level) (cont.)","mins":30,"cls":11,"subj":"Chemistry"},{"label":"Ionic Equilibrium","tag":"11th backlog \u00b7 Chemistry","task":"Problem practice (JEE level)","mins":90,"cls":11,"subj":"Chemistry"}]},{"n":2,"title":"Chemistry / Maths (12th) [no-school Saturday]","mins":90,"items":[{"label":"Amines","tag":"12th \u00b7 Chemistry","task":"Finish + PYQs + error log (cont.)","mins":60,"cls":12,"subj":"Chemistry"},{"label":"Biomolecules","tag":"12th \u00b7 Chemistry","task":"Concepts + solved examples","mins":30,"cls":12,"subj":"Chemistry"}]},{"n":3,"title":"Chemistry / Maths (12th), freed revision time [no-school Saturday]","mins":45,"items":[{"label":"Biomolecules","tag":"12th \u00b7 Chemistry","task":"Concepts + solved examples (cont.)","mins":45,"cls":12,"subj":"Chemistry"}]},{"n":4,"title":"11th backlog block [optional]","mins":120,"items":[{"label":"Functions","tag":"11th backlog \u00b7 Maths","task":"Finish + PYQs + error log","mins":120,"cls":11,"subj":"Maths"}]},{"n":5,"title":"Doubts + weak areas [optional]","mins":45,"items":[{"label":"Doubt clearing","tag":"Revision","task":"Clear the week's doubt list; re-attempt the questions you got wrong in Friday's test","mins":45,"cls":0,"subj":"Mixed"}]}]},{"date":"2026-12-06","dow":"Sun","type":"sun","note":"Coaching day (9 to 6). Only an evening session.","total":90,"blocks":[{"n":1,"title":"11th backlog block","mins":60,"items":[{"label":"Chemical Equilibrium","tag":"11th backlog \u00b7 Chemistry","task":"Concepts + solved examples","mins":5,"cls":11,"subj":"Chemistry"},{"label":"Ionic Equilibrium","tag":"11th backlog \u00b7 Chemistry","task":"Concepts + solved examples","mins":55,"cls":11,"subj":"Chemistry"}]},{"n":2,"title":"Chemistry / Maths (12th), freed revision time","mins":30,"items":[{"label":"Biomolecules","tag":"12th \u00b7 Chemistry","task":"Concepts + solved examples (cont.)","mins":15,"cls":12,"subj":"Chemistry"},{"label":"Biomolecules","tag":"12th \u00b7 Chemistry","task":"Problem practice (JEE level)","mins":15,"cls":12,"subj":"Chemistry"}]}]},{"date":"2026-12-07","dow":"Mon","type":"reg","note":"Extra day added after the missed day on 16 Oct.","total":240,"blocks":[{"n":1,"title":"Physics (fresh-mind block)","mins":90,"items":[{"label":"Parabola","tag":"11th backlog \u00b7 Maths","task":"Finish + PYQs + error log","mins":15,"cls":11,"subj":"Maths"},{"label":"Ellipse","tag":"11th backlog \u00b7 Maths","task":"Concepts + solved examples","mins":45,"cls":11,"subj":"Maths"},{"label":"Limits","tag":"11th backlog \u00b7 Maths","task":"Finish + PYQs + error log","mins":30,"cls":11,"subj":"Maths"}]},{"n":2,"title":"11th backlog block","mins":80,"items":[{"label":"Ionic Equilibrium","tag":"11th backlog \u00b7 Chemistry","task":"Concepts + solved examples (cont.)","mins":15,"cls":11,"subj":"Chemistry"},{"label":"Hyperbola","tag":"11th backlog \u00b7 Maths","task":"Finish + PYQs + error log","mins":50,"cls":11,"subj":"Maths"},{"label":"Limits","tag":"11th backlog \u00b7 Maths","task":"Concepts + solved examples","mins":15,"cls":11,"subj":"Maths"}]},{"n":3,"title":"Chemistry / Maths (12th)","mins":70,"items":[{"label":"Biomolecules","tag":"12th \u00b7 Chemistry","task":"Problem practice (JEE level) (cont.)","mins":70,"cls":12,"subj":"Chemistry"}]}]},{"date":"2026-12-08","dow":"Tue","type":"reg","note":"Last day of the plan.","total":240,"blocks":[{"n":1,"title":"Physics (fresh-mind block)","mins":90,"items":[{"label":"Limits","tag":"11th backlog \u00b7 Maths","task":"Finish + PYQs + error log (cont.)","mins":80,"cls":11,"subj":"Maths"},{"label":"Functions","tag":"11th backlog \u00b7 Maths","task":"Concepts + solved examples","mins":10,"cls":11,"subj":"Maths"}]},{"n":2,"title":"11th backlog block","mins":80,"items":[{"label":"Limits","tag":"11th backlog \u00b7 Maths","task":"Concepts + solved examples (cont.)","mins":5,"cls":11,"subj":"Maths"},{"label":"Sets and Relations","tag":"11th backlog \u00b7 Maths","task":"Full chapter: concepts, practice, PYQs","mins":75,"cls":11,"subj":"Maths"}]},{"n":3,"title":"Chemistry / Maths (12th)","mins":70,"items":[{"label":"Biomolecules","tag":"12th \u00b7 Chemistry","task":"Problem practice (JEE level) (cont.)","mins":5,"cls":12,"subj":"Chemistry"},{"label":"Biomolecules","tag":"12th \u00b7 Chemistry","task":"Finish + PYQs + error log","mins":30,"cls":12,"subj":"Chemistry"},{"label":"Chemical Equilibrium","tag":"11th backlog \u00b7 Chemistry","task":"Concepts + solved examples","mins":35,"cls":11,"subj":"Chemistry"}]}]}],"chapters":[{"id":0,"name":"Ray Optics","subj":"Physics","cls":12,"hrs":12.5,"start":"2026-10-15","finish":"2026-10-23"},{"id":1,"name":"Wave Optics","subj":"Physics","cls":12,"hrs":5.0,"start":"2026-10-25","finish":"2026-10-28"},{"id":2,"name":"Magnetic Effects of Current","subj":"Physics","cls":12,"hrs":7.0,"start":"2026-10-28","finish":"2026-11-01"},{"id":3,"name":"Magnetic Prop. of Matter","subj":"Physics","cls":12,"hrs":2.5,"start":"2026-11-01","finish":"2026-11-03"},{"id":4,"name":"EM Induction","subj":"Physics","cls":12,"hrs":7.0,"start":"2026-11-03","finish":"2026-11-06"},{"id":5,"name":"Alternating Current","subj":"Physics","cls":12,"hrs":5.0,"start":"2026-11-06","finish":"2026-11-10"},{"id":6,"name":"EM Waves","subj":"Physics","cls":12,"hrs":2.5,"start":"2026-10-24","finish":"2026-10-28"},{"id":7,"name":"Dual Nature of Matter","subj":"Physics","cls":12,"hrs":4.0,"start":"2026-11-10","finish":"2026-11-12"},{"id":8,"name":"Atomic Physics","subj":"Physics","cls":12,"hrs":4.0,"start":"2026-11-13","finish":"2026-11-16"},{"id":9,"name":"Nuclear Physics","subj":"Physics","cls":12,"hrs":3.5,"start":"2026-11-16","finish":"2026-11-18"},{"id":10,"name":"Semiconductors","subj":"Physics","cls":12,"hrs":4.5,"start":"2026-11-18","finish":"2026-11-21"},{"id":11,"name":"Solutions","subj":"Chemistry","cls":12,"hrs":4.5,"start":"2026-11-07","finish":"2026-11-10"},{"id":12,"name":"p Block (Grp 15-18)","subj":"Chemistry","cls":12,"hrs":5.0,"start":"2026-10-15","finish":"2026-10-24"},{"id":13,"name":"Aldehydes & Ketones","subj":"Chemistry","cls":12,"hrs":6.0,"start":"2026-11-19","finish":"2026-11-24"},{"id":14,"name":"Carboxylic Acid Derivatives","subj":"Chemistry","cls":12,"hrs":3.0,"start":"2026-11-24","finish":"2026-11-26"},{"id":15,"name":"Amines","subj":"Chemistry","cls":12,"hrs":4.0,"start":"2026-12-02","finish":"2026-12-05"},{"id":16,"name":"Biomolecules","subj":"Chemistry","cls":12,"hrs":3.5,"start":"2026-12-05","finish":"2026-12-08"},{"id":17,"name":"Practical Chemistry","subj":"Chemistry","cls":12,"hrs":3.0,"start":"2026-11-12","finish":"2026-11-14"},{"id":18,"name":"Vector Algebra","subj":"Maths","cls":12,"hrs":6.0,"start":"2026-10-31","finish":"2026-11-05"},{"id":19,"name":"Three Dimensional Geometry","subj":"Maths","cls":12,"hrs":7.0,"start":"2026-11-26","finish":"2026-12-02"},{"id":20,"name":"Statistics","subj":"Maths","cls":12,"hrs":2.5,"start":"2026-11-10","finish":"2026-11-11"},{"id":21,"name":"Probability","subj":"Maths","cls":12,"hrs":6.0,"start":"2026-11-14","finish":"2026-11-19"},{"id":22,"name":"Units and Dimensions","subj":"Physics","cls":11,"hrs":1.25,"start":"2026-10-15","finish":"2026-10-17"},{"id":23,"name":"Motion In One Dimension","subj":"Physics","cls":11,"hrs":3.0,"start":"2026-10-15","finish":"2026-10-17"},{"id":24,"name":"Motion In Two Dimensions","subj":"Physics","cls":11,"hrs":3.42,"start":"2026-10-21","finish":"2026-10-23"},{"id":25,"name":"Laws of Motion","subj":"Physics","cls":11,"hrs":4.25,"start":"2026-10-27","finish":"2026-10-30"},{"id":26,"name":"Work Power Energy","subj":"Physics","cls":11,"hrs":3.42,"start":"2026-11-02","finish":"2026-11-05"},{"id":27,"name":"COM, Momentum & Collision","subj":"Physics","cls":11,"hrs":4.25,"start":"2026-11-07","finish":"2026-11-10"},{"id":28,"name":"Rotational Motion","subj":"Physics","cls":11,"hrs":5.92,"start":"2026-11-13","finish":"2026-11-16"},{"id":29,"name":"Gravitation","subj":"Physics","cls":11,"hrs":2.58,"start":"2026-11-19","finish":"2026-11-23"},{"id":30,"name":"Mech. Prop. of Solids","subj":"Physics","cls":11,"hrs":1.67,"start":"2026-11-20","finish":"2026-11-23"},{"id":31,"name":"Mech. Prop. of Fluids","subj":"Physics","cls":11,"hrs":3.0,"start":"2026-11-21","finish":"2026-11-25"},{"id":32,"name":"Thermal Prop. of Matter","subj":"Physics","cls":11,"hrs":2.17,"start":"2026-11-22","finish":"2026-11-26"},{"id":33,"name":"Kinetic Theory of Gases","subj":"Physics","cls":11,"hrs":2.17,"start":"2026-11-24","finish":"2026-11-27"},{"id":34,"name":"Thermodynamics (Physics)","subj":"Physics","cls":11,"hrs":3.42,"start":"2026-11-25","finish":"2026-11-28"},{"id":35,"name":"Oscillations","subj":"Physics","cls":11,"hrs":3.42,"start":"2026-11-26","finish":"2026-11-30"},{"id":36,"name":"Waves and Sound","subj":"Physics","cls":11,"hrs":3.42,"start":"2026-11-27","finish":"2026-12-02"},{"id":37,"name":"Basic Concepts of Chemistry","subj":"Chemistry","cls":11,"hrs":2.58,"start":"2026-10-18","finish":"2026-10-19"},{"id":38,"name":"Structure of Atom","subj":"Chemistry","cls":11,"hrs":2.17,"start":"2026-10-23","finish":"2026-10-24"},{"id":39,"name":"Chemical Bonding","subj":"Chemistry","cls":11,"hrs":3.0,"start":"2026-10-30","finish":"2026-10-31"},{"id":40,"name":"General Organic Chemistry","subj":"Chemistry","cls":11,"hrs":3.83,"start":"2026-11-10","finish":"2026-11-17"},{"id":41,"name":"Hydrocarbons","subj":"Chemistry","cls":11,"hrs":3.0,"start":"2026-11-19","finish":"2026-11-22"},{"id":42,"name":"Periodicity in Properties","subj":"Chemistry","cls":11,"hrs":1.67,"start":"2026-11-25","finish":"2026-12-02"},{"id":43,"name":"Redox Reactions","subj":"Chemistry","cls":11,"hrs":2.17,"start":"2026-11-28","finish":"2026-12-03"},{"id":44,"name":"Thermodynamics (Chemistry)","subj":"Chemistry","cls":11,"hrs":3.0,"start":"2026-12-01","finish":"2026-12-04"},{"id":45,"name":"Chemical Equilibrium","subj":"Chemistry","cls":11,"hrs":2.58,"start":"2026-12-02","finish":"2026-12-08"},{"id":46,"name":"Ionic Equilibrium","subj":"Chemistry","cls":11,"hrs":3.0,"start":"2026-12-03","finish":"2026-12-07"},{"id":47,"name":"p Block (Grp 13 & 14)","subj":"Chemistry","cls":12,"hrs":1.67,"start":"2026-10-20","finish":"2026-10-24"},{"id":48,"name":"Basic Mathematics","subj":"Maths","cls":11,"hrs":0.83,"start":"2026-10-19","finish":"2026-10-20"},{"id":49,"name":"Trig. Ratios & Identities","subj":"Maths","cls":11,"hrs":2.17,"start":"2026-10-20","finish":"2026-10-21"},{"id":50,"name":"Permutation Combination","subj":"Maths","cls":11,"hrs":3.0,"start":"2026-10-25","finish":"2026-10-27"},{"id":51,"name":"Quadratic Equation","subj":"Maths","cls":11,"hrs":2.17,"start":"2026-10-31","finish":"2026-11-02"},{"id":52,"name":"Complex Number","subj":"Maths","cls":11,"hrs":3.0,"start":"2026-11-05","finish":"2026-11-07"},{"id":53,"name":"Binomial Theorem","subj":"Maths","cls":11,"hrs":2.17,"start":"2026-11-11","finish":"2026-11-13"},{"id":54,"name":"Straight Lines","subj":"Maths","cls":11,"hrs":3.0,"start":"2026-11-16","finish":"2026-11-19"},{"id":55,"name":"Circle","subj":"Maths","cls":11,"hrs":2.58,"start":"2026-11-22","finish":"2026-11-25"},{"id":56,"name":"Sequences and Series","subj":"Maths","cls":11,"hrs":2.17,"start":"2026-11-29","finish":"2026-12-03"},{"id":57,"name":"Trigonometric Equations","subj":"Maths","cls":11,"hrs":1.25,"start":"2026-11-30","finish":"2026-12-01"},{"id":58,"name":"Parabola","subj":"Maths","cls":11,"hrs":2.17,"start":"2026-12-02","finish":"2026-12-07"},{"id":59,"name":"Ellipse","subj":"Maths","cls":11,"hrs":1.67,"start":"2026-12-04","finish":"2026-12-07"},{"id":60,"name":"Hyperbola","subj":"Maths","cls":11,"hrs":1.25,"start":"2026-12-04","finish":"2026-12-07"},{"id":61,"name":"Limits","subj":"Maths","cls":11,"hrs":2.17,"start":"2026-12-07","finish":"2026-12-08"},{"id":62,"name":"Functions","subj":"Maths","cls":11,"hrs":2.17,"start":"2026-12-05","finish":"2026-12-08"},{"id":63,"name":"Sets and Relations","subj":"Maths","cls":11,"hrs":1.25,"start":"2026-12-08","finish":"2026-12-08"},{"id":64,"name":"Differential Equations","subj":"Maths","cls":12,"hrs":5.0,"start":"2026-10-22","finish":"2026-10-31"}]};
-const KEY = "jee-plan-v1";
-let state = {done:{}, chap:{}, todos:{}, starts:{}, brk:10};
-try { const raw = localStorage.getItem(KEY); if (raw) state = Object.assign(state, JSON.parse(raw)); } catch(e) {}
-function cache(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {} }
-
-/* ---- live sync (Firebase Realtime Database, no login) ---- */
-// PASTE YOUR FIREBASE CONFIG HERE (see setup steps). Leave the placeholders to run offline.
-const firebaseConfig = {
-  apiKey: "AIzaSyADMAU6xMnZ5Uap8etHw8f2zI_-TUzkYtc",
-  authDomain: "jee-track-3de0f.firebaseapp.com",
-  databaseURL: "https://jee-track-3de0f-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "jee-track-3de0f",
-  storageBucket: "jee-track-3de0f.firebasestorage.app",
-  messagingSenderId: "916834454032",
-  appId: "1:916834454032:web:7be735e17ee1053aef5895"
-};
-let canWrite = true, planRef = null;
-const setSync = (t) => { const el = document.getElementById('sync'); if (el) el.textContent = t; };
-const fbKey = k => k.replace(/[.#$\[\]\/]/g, '_');
-function pushPatch(kind, key, value){
-  cache();
-  if (!planRef) return;
-  const r = planRef.child(kind + '/' + fbKey(String(key)));
-  // false / "Not started" are the defaults, so remove the key instead of storing them
-  const isDefault = (kind === 'done' && !value) || (kind === 'chap' && value === 'Not started');
-  (isDefault ? r.remove() : r.set(value)).catch(() => setSync("Sync failed, saved on this device only"));
+const EXT_HOURS=9, NORMAL_HOURS=6, MOCK_HOURS=3; // edit EXT_HOURS for 24–30 Dec
+const SUB={P:"Physics",C:"Chemistry",M:"Maths"};
+const D={
+P:{a:["Units and Dimensions","Motion in One Dimension","Motion in Two Dimensions","Laws of Motion","Work Power Energy","COM, Momentum & Collision","Rotational Motion","Gravitation","Mech. Prop. of Solids","Mech. Prop. of Fluids","Oscillations","Waves and Sound"],
+b:["Electrostatics","Capacitance","Current Electricity","Magnetic Prop. of Matter","Magnetic Effects of Current","EM Induction!","Alternating Current!","EM Waves","Ray Optics","Wave Optics","Dual Nature of Matter","Atomic Physics","Nuclear Physics!","Mathematics in Physics"]},
+C:{a:["Basic Concepts of Chemistry","Structure of Atom","Periodicity in Properties","Chemical Bonding","Thermodynamics (C)","Chemical Equilibrium","Ionic Equilibrium","Redox Reactions","p Block (Grp 13 & 14)","General Organic Chemistry","Hydrocarbons"],
+b:["Solutions!","Electrochemistry","p Block (Grp 15–18)","d and f Block Elements","Coordination Compounds","Haloalkanes & Haloarenes","Alcohols Phenols Ethers","Aldehydes & Ketones","Carboxylic Acid Derivatives","Amines!","Biomolecules!","Practical Chemistry!"]},
+M:{a:["Basic of Mathematics","Quadratic Equation","Complex Number","Permutation Combination","Sequences and Series","Binomial Theorem","Trig. Ratios & Identities","Trigonometric Equations","Straight Lines","Parabola","Ellipse","Hyperbola"],
+b:["Limits","Functions","Continuity & Differentiability","Differentiation","Application of Derivatives","Indefinite Integration","Definite Integration","Area Under Curves","Differential Equations","Vector Algebra!","Three Dimensional Geometry!","Probability","Matrices","Determinants","Inverse Trig. Functions","Sets and Relations","Statistics!"]}};
+// build ordered chapter list: tier 1 (above line, 2.5h) then tier 2 (below line), subjects interleaved
+function mix(t){const out=[];for(let i=0;i<20;i++)for(const s of["P","C","M"]){const n=D[s][t][i];if(n){const st=n.endsWith("!");out.push({id:s+t+i,s,n:n.replace("!",""),star:st,h:t=="a"?2.5:st?2:1.5})}}return out}
+const bb=mix("b"),st=bb.filter(c=>c.star),ns=bb.filter(c=>!c.star),sp=[];
+const pos=new Set(st.map((_,k)=>Math.floor((k+.5)*bb.length/st.length)));
+let si=0,ni=0;for(let i=0;i<bb.length;i++)sp.push(pos.has(i)&&si<st.length?st[si++]:ns[ni++]);
+const chs=[...mix("a"),...sp];
+// days
+const days=[];let idx=0;
+for(let d=7;d<=30;d++){if(d==11||d==12)continue;idx++;const mock=idx%3==0;
+ days.push({d,idx,mock,bud:(d>=24?EXT_HOURS:NORMAL_HOURS)-(mock?MOCK_HOURS:0),ch:[]})}
+const B=days.reduce((a,x)=>a+x.bud,0),N=chs.reduce((a,x)=>a+x.h,0),sc=Math.min(1,B*0.97/N);
+let cum=0;
+for(const c of chs){const mid=(cum+c.h/2)*sc/ (N*sc);cum+=c.h;c.hh=Math.round(c.h*sc*4)/4;
+ let run=0;for(const x of days){run+=x.bud;if(run/B>=mid*N*sc/B-1e-9||x===days[days.length-1]){x.ch.push(c);break}}}
+const wd=d=>new Date(2026,11,d).toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"});
+let S={done:{},mock:{},score:{},err:{}},filt="all",tab="sch";
+try{S=JSON.parse(localStorage.getItem("rev-v1"))||S}catch(e){}
+S.score=S.score||{};S.err=S.err||{};
+const save=()=>{try{localStorage.setItem("rev-v1",JSON.stringify(S))}catch(e){}};
+const todayD=(()=>{const t=new Date();return t.getFullYear()==2026&&t.getMonth()==11?t.getDate():0})();
+function render(){
+ const el=document.getElementById("days");let h="";
+ for(const x of tab=="err"?[]:days){
+  const dn=x.ch.filter(c=>S.done[c.id]).length,full=dn==x.ch.length&&(!x.mock||(S.mock[x.d]||{}).ok);
+  if(filt=="pending"&&full)continue;if(filt=="today"&&x.d!=todayD)continue;
+  const hrs=x.ch.reduce((a,c)=>a+c.hh,0);
+  h+=`<div class="d${x.d==todayD?" today":""}${full?" full":""}" id="d${x.d}"><div class="dh"><b>Day ${x.idx} · ${wd(x.d)}${x.d==todayD?" · Today":""}</b><span class="tag">${dn}/${x.ch.length} chapters · ${hrs}h study${x.d>=24?" · extended day":""}</span></div>`;
+  for(const c of x.ch)h+=`<div class="c${S.done[c.id]?" done":""}"><input type="checkbox" id="${c.id}" ${S.done[c.id]?"checked":""} onchange="tg('${c.id}',this.checked)"><label for="${c.id}">${c.n}${c.star?" ★":""}</label><span class="sub ${c.s}">${c.s}</span><span class="h">${c.hh}h</span><input class="sc" type="number" min="0" max="100" placeholder="%" title="Test score %" value="${S.score[c.id]??""}" onchange="setScore('${c.id}',this.value)"></div>`;
+  if(x.mock){const m=S.mock[x.d]||{};h+=`<div class="mock"><input type="checkbox" ${m.ok?"checked":""} onchange="mk(${x.d},'ok',this.checked)"><b>Mock test (${MOCK_HOURS}h)</b> <span class="lg">then review mistakes</span><label>Score <input type="number" value="${m.sc??""}" placeholder="/300" onchange="mk(${x.d},'sc',this.value)"></label></div>`}
+  h+=`</div>`}
+ el.innerHTML=tab=="err"?errView():(h||"<p class='lg'>Nothing to show.</p>");
+ const bar=(a,b)=>`<div class="bar"><i style="width:${b?a/b*100:0}%"></i></div>`;
+ const tot=chs.length,dn=chs.filter(c=>S.done[c.id]).length;
+ document.getElementById("op").textContent=`${dn}/${tot} chapters · ${Math.round(dn/tot*100)}%`;
+ document.getElementById("ob").style.width=dn/tot*100+"%";
+ let sg="";for(const s of["P","C","M"]){const l=chs.filter(c=>c.s==s),d2=l.filter(c=>S.done[c.id]).length;
+  sg+=`<div><div class="row"><b>${SUB[s]}</b><span>${d2}/${l.length}</span></div>${bar(d2,l.length)}</div>`}
+ const mocks=days.filter(x=>x.mock),md=mocks.filter(x=>(S.mock[x.d]||{}).ok).length;
+ sg+=`<div class="g0"></div>`;document.getElementById("sg").innerHTML=sg.replace('<div class="g0"></div>',"");
+ document.getElementById("op").textContent+=` · scores ${chs.filter(c=>S.score[c.id]!==undefined&&S.score[c.id]!=="").length}/${tot} · mocks ${md}/${mocks.length}`;
 }
-function pushNode(path, value){
-  cache(); if (!planRef) return;
-  const r = planRef.child(path);
-  (value===null||value===undefined||value===''? r.remove() : r.set(value)).catch(() => setSync("Sync failed, saved on this device only"));
-}
-function applyRemote(d){
-  const remoteDone = d.done || {}, remoteChap = d.chap || {};
-  const done = {}, chap = {};
-  state.todos = d.todos || {}; state.starts = d.starts || {}; state.brk = (d.brk===undefined||d.brk===null) ? 10 : d.brk; applyTodos();
-  // state keys are the original keys; remote keys are sanitised, so compare via fbKey
-  DATA.days.forEach(day => dayItems(day).forEach(x => { if (remoteDone[fbKey(x.k)]) done[x.k] = true; }));
-  DATA.chapters.forEach(c => { if (remoteChap[fbKey(String(c.id))]) chap[c.id] = remoteChap[fbKey(String(c.id))]; });
-  Object.keys(state.todos).forEach(id => { if (remoteDone[fbKey('td_'+id)]) done['td_'+id] = true; });
-  state.done = done; state.chap = chap;
-  cache(); render(true);
-}
-(function initSync(){
-  if (typeof firebase === 'undefined') { setSync("Can't load Firebase (no internet?). Saved on this device only"); return; }
-  const missing = ['apiKey','databaseURL','projectId','appId'].filter(k => !firebaseConfig[k] || /^PASTE/.test(firebaseConfig[k]));
-  if (missing.length) { setSync("Not connected: fill in " + missing.join(', ') + " in the config"); return; }
-  if (!/^https:\/\/.+\.(firebaseio\.com|firebasedatabase\.app)\/?$/.test(firebaseConfig.databaseURL)) {
-    setSync("databaseURL looks wrong. Copy it exactly from the Realtime Database page"); return;
-  }
-  try {
-    firebase.initializeApp(firebaseConfig);
-    const db = firebase.database();
-    planRef = db.ref('plan');
-    let first = true, connected = false;
-    setSync("Connecting...");
-    setTimeout(() => { if (!connected) setSync("Can't reach the database. Check databaseURL and that the Realtime Database exists"); }, 8000);
-    db.ref('.info/connected').on('value', s => {
-      connected = s.val() === true;
-      if (connected) setSync("Live: synced"); else if (!first) setSync("Reconnecting...");
-    });
-    planRef.on('value', snap => {
-      const v = snap.val();
-      if (v) { applyRemote(v); }
-      else if (first) {
-        const seed = {done:{}, chap:{}, todos:state.todos||{}, starts:state.starts||{}, brk:state.brk};
-        Object.keys(state.done).forEach(k => { if (state.done[k]) seed.done[fbKey(k)] = true; });
-        Object.keys(state.chap).forEach(k => { if (state.chap[k] && state.chap[k] !== 'Not started') seed.chap[fbKey(String(k))] = state.chap[k]; });
-        if (Object.keys(seed.done).length || Object.keys(seed.chap).length || Object.keys(seed.todos).length || Object.keys(seed.starts).length) planRef.set(seed);
-        else render(true);
-      } else { applyRemote({}); } // everything was cleared on another device
-      first = false;
-    }, err => setSync("Database refused access: check the Rules tab (" + (err && err.code || 'error') + ")"));
-  } catch(e) { setSync("Sync error: " + (e && e.message || e)); }
-})();
-
-function startMin(iso){ const v=state.starts&&state.starts[iso]; if(!v) return null; const m=/^(\d{1,2}):(\d{2})$/.exec(v); return m?(+m[1]*60+ +m[2]):null; }
-function fmtClock(m){ m=((m%1440)+1440)%1440; let h=Math.floor(m/60), mm=m%60; const ap=h>=12?'PM':'AM'; h=h%12||12; return h+':'+String(mm).padStart(2,'0')+' '+ap; }
-const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const fmtDate = iso => { const d = new Date(iso+"T00:00:00"); return d.toLocaleDateString('en-IN',{day:'numeric',month:'short'}); };
-const hrs = m => { const h = m/60; return (Math.round(h*10)/10).toString().replace(/\.0$/,'')+" h"; };
-const localISO = () => { const d=new Date(); const p=n=>String(n).padStart(2,'0'); return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate()); };
-
-function itemKey(day,b,i){ const x=b.items[i]; return (x&&x.key)?x.key:day.date+"|"+b.n+"|"+i; }
-function dayItems(day){ const out=[]; day.blocks.forEach(b=>b.items.forEach((it,i)=>{ if(!it.skip) out.push({k:itemKey(day,b,i),it}); })); return out; }
-
-function renderStats(){
-  let total=0, done=0, mins=0, minsDone=0;
-  DATA.days.forEach(d=>dayItems(d).forEach(x=>{ total++; mins+=x.it.mins; if(state.done[x.k]){done++; minsDone+=x.it.mins;} }));
-  const ch = DATA.chapters, chDone = ch.filter(c=>["Done","Revised"].includes(state.chap[c.id])).length;
-  const ch12 = ch.filter(c=>c.cls===12), ch12d = ch12.filter(c=>["Done","Revised"].includes(state.chap[c.id])).length;
-  const ch11 = ch.filter(c=>c.cls===11), ch11d = ch11.filter(c=>["Done","Revised"].includes(state.chap[c.id])).length;
-  const pct = total? Math.round(done*100/total):0;
-  const card = (big,label,p)=>`<div class="stat"><b>${big}</b><span>${label}</span><div class="bar"><i style="width:${p}%"></i></div></div>`;
-  document.getElementById('stats').innerHTML =
-    card(pct+"%","of study blocks done ("+hrs(minsDone)+" of "+hrs(mins)+")",pct) +
-    card(ch12d+" / "+ch12.length,"pending chapters finished",ch12.length?ch12d*100/ch12.length:0) +
-    card(ch11d+" / "+ch11.length,"11th backlog chapters finished",ch11.length?ch11d*100/ch11.length:0);
-  renderAlert();
-}
-
-function dayCard(day, open){
-  const isToday = day.date===localISO();
-  const items = dayItems(day);
-  const doneN = items.filter(x=>state.done[x.k]).length;
-  const seg = items.map(x=>`<i class="c-${esc(x.it.subj)}" style="flex:${x.it.mins}" title="${esc(x.it.label)}, ${x.it.mins} min"></i>`).join('');
-  let clock = startMin(day.date);
-  const blocks = day.blocks.filter(b=>b.items.some(x=>!x.skip)).map(b=>{
-    const bStart = clock;
-    const its = b.items.map((it,i)=>{
-      if(it.skip) return '';
-      const k=itemKey(day,b,i), d=!!state.done[k];
-      const tm = clock==null ? '' : '<span class="tm">'+fmtClock(clock)+' to '+fmtClock(clock+it.mins)+'</span>'; if(clock!=null) clock+=it.mins;
-      return `<label class="item ${esc(it.subj)} ${d?'done':''}">
-        <input type="checkbox" data-k="${esc(k)}" ${d?'checked':''} aria-label="Mark done: ${esc(it.label)}">
-        <span><span class="nm">${esc(it.label)}</span><br><span class="chip">${esc(it.tag.replace(' · ',', '))}</span><span class="meta">${esc(it.task)}</span></span>
-        <span class="mins">${tm}${it.mins} min</span></label>`;
-    }).join('');
-    const bm = b.items.filter(x=>!x.skip).reduce((a,x)=>a+x.mins,0);
-    const btm = bStart==null ? '' : fmtClock(bStart)+' to '+fmtClock(bStart+bm)+' · ';
-    if(clock!=null) clock+=state.brk||0;
-    return `<div class="block"><div class="bt"><span>Block ${b.n}: ${esc(b.title)}</span><span>${btm}${bm} min</span></div>${its}</div>`;
-  }).join('');
-  return `<details class="day" data-date="${day.date}" ${open?'open':''}>
-    <summary><div class="dayhead"><h3>${esc(day.dow)}, ${fmtDate(day.date)}${isToday?'<span class="today-tag">Today</span>':''}</h3><small>${hrs(day.total)} · ${doneN}/${items.length} done</small></div>
-    ${day.note?`<div class="note">${esc(day.note)}</div>`:''}<div class="seg">${seg}</div></summary>
-    <div class="blocks"><div class="startrow"><label class="meta">Start time <input type="time" data-start="${day.date}" value="${esc(state.starts[day.date]||'')}"></label> <label class="meta">Break between blocks <input type="number" min="0" max="60" step="5" data-brk="1" value="${state.brk||0}" style="width:56px"> min</label>${state.starts[day.date]?'':'<span class="meta"> Set a start time to see exact timings.</span>'}</div>${blocks}</div></details>`;
-}
-
-function viewToday(){
-  const t = localISO();
-  let day = DATA.days.find(d=>d.date===t);
-  let msg = "";
-  if(!day){ if(t<DATA.days[0].date){ day=DATA.days[0]; msg="The plan starts on "+fmtDate(day.date)+". Here is day one."; } else { day=DATA.days[DATA.days.length-1]; msg="The plan ended on "+fmtDate(day.date)+". Here is the last day."; } }
-  const idx = DATA.days.indexOf(day), nxt = DATA.days[idx+1];
-  return (msg?`<p class="hint">${esc(msg)}</p>`:'') + dayCard(day,true) +
-    (nxt?`<p class="hint">Next up: ${esc(nxt.dow)}, ${fmtDate(nxt.date)}, ${hrs(nxt.total)}. Open the full schedule to preview it.</p>`:'');
-}
-
-function mondayOf(iso){ const d=new Date(iso+"T00:00:00"); const wd=(d.getDay()+6)%7; d.setDate(d.getDate()-wd); const p=n=>String(n).padStart(2,'0'); return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate()); }
-let planDate = null, searchQ = '';
-function searchHtml(q){
-  q=(q||'').trim().toLowerCase(); if(!q) return '';
-  const hit={}, order=[];
-  DATA.days.forEach(d=>d.blocks.forEach(b=>b.items.forEach(it=>{
-    if(it.skip||it.cls===0) return;
-    if(!(it.label+' '+it.tag).toLowerCase().includes(q)) return;
-    if(!hit[it.label]){ hit[it.label]={subj:it.subj,tag:it.tag,days:{}}; order.push(it.label); }
-    hit[it.label].days[d.date]=(hit[it.label].days[d.date]||0)+it.mins;
-  })));
-  if(!order.length) return '<div class="empty">No chapter matches "'+esc(q)+'".</div>';
-  return order.map(l=>{
-    const h=hit[l], ds=Object.keys(h.days).sort(), tot=ds.reduce((a,x)=>a+h.days[x],0);
-    const st=(DATA.chapters.find(c=>c.name===l)||{}); const sv=st.id!==undefined?(state.chap[st.id]||'Not started'):'';
-    return `<div class="card2"><b>${esc(l)}</b> <span class="chip">${esc(h.tag.replace(' · ',', '))}</span><span class="meta">${hrs(tot)} planned, ${fmtDate(ds[0])} to ${fmtDate(ds[ds.length-1])}${sv?' · '+esc(sv):''}</span>
-      <div class="dates">${ds.map(x=>{const dd=DATA.days.find(y=>y.date===x);return `<button class="abtn" type="button" data-pd="${x}" data-fromsearch="1">${esc(dd.dow)} ${fmtDate(x)} · ${h.days[x]} min</button>`;}).join('')}</div></div>`;
-  }).join('');
-}
-document.getElementById('view').addEventListener('input', e=>{
-  if(e.target.id==='pSearch'){ searchQ=e.target.value; const r=document.getElementById('sRes'); if(r) r.innerHTML=searchHtml(searchQ); }
-});
-function clampDay(iso){
-  const ds = DATA.days.map(d=>d.date);
-  if (ds.includes(iso)) return iso;
-  return iso < ds[0] ? ds[0] : iso > ds[ds.length-1] ? ds[ds.length-1] : ds.find(x=>x>iso);
-}
-function dayStatus(d){
-  const t = localISO(); let n=0, dn=0;
-  d.blocks.forEach(bl=>{ if(isOptional(bl)) return; bl.items.forEach((it,i)=>{ if(it.skip) return; n++; if(state.done[itemKey(d,bl,i)]) dn++; }); });
-  if (!n) return '';
-  if (dn===n) return 'ok';
-  return d.date < t ? 'miss' : '';
-}
-function stepPlan(n){
-  const i = DATA.days.findIndex(d=>d.date===planDate);
-  const j = Math.max(0, Math.min(DATA.days.length-1, i+n));
-  planDate = DATA.days[j].date; render();
-}
-function viewPlan(){
-  if (!planDate) planDate = clampDay(localISO());
-  const t = localISO();
-  const idx = DATA.days.findIndex(d=>d.date===planDate);
-  const day = DATA.days[idx];
-  const mon = mondayOf(day.date);
-  const weekDays = DATA.days.filter(d=>mondayOf(d.date)===mon);
-  const weeks = [...new Set(DATA.days.map(d=>mondayOf(d.date)))].sort();
-  const wkNo = weeks.indexOf(mon)+1;
-  const wkMins = weekDays.reduce((a,d)=>a+d.total,0);
-  const first = DATA.days[0].date, last = DATA.days[DATA.days.length-1].date;
-  const chips = weekDays.map(d=>`<button class="dchip ${d.date===t?'tdy':''}" type="button" data-pd="${d.date}" ${d.date===planDate?'aria-current="true"':''} aria-label="${esc(d.dow)} ${fmtDate(d.date)}"><span>${esc(d.dow)}</span><b>${new Date(d.date+'T00:00:00').getDate()}</b><i class="${dayStatus(d)}"></i></button>`).join('');
-  return `<input class="srch" id="pSearch" type="search" placeholder="Search a chapter (e.g. wave, vector, aldehydes)" value="${esc(searchQ)}" aria-label="Search chapters"><div class="sres" id="sRes">${searchHtml(searchQ)}</div>
-    <div class="pbar">
-      <button class="arrow" type="button" data-pstep="-1" aria-label="Previous day" ${idx===0?'disabled':''}>&#8249;</button>
-      <div class="plabel"><b>${esc(day.dow)}, ${fmtDate(day.date)}</b><small>Week ${wkNo} of ${weeks.length} · ${hrs(wkMins)} planned</small></div>
-      <button class="arrow" type="button" data-pstep="1" aria-label="Next day" ${idx===DATA.days.length-1?'disabled':''}>&#8250;</button>
-    </div>
-    <div class="pbar2"><button class="abtn" type="button" data-ptoday="1">Today</button>
-      <label class="meta">Jump to <input type="date" id="pDate" value="${planDate}" min="${first}" max="${last}"></label></div>
-    <div class="wkstrip" aria-label="Days in this week">${chips}</div>` + dayCard(day, true);
-}
-document.getElementById('view').addEventListener('click', e=>{
-  const st = e.target.closest('[data-pstep]'); if (st) { stepPlan(+st.dataset.pstep); return; }
-  const pd = e.target.closest('[data-pd]'); if (pd) { planDate = pd.dataset.pd; render(); return; }
-  if (e.target.closest('[data-ptoday]')) { planDate = clampDay(localISO()); render(); }
-});
-document.getElementById('view').addEventListener('change', e=>{
-  const t=e.target;
-  if (t.matches('input[data-start]')) { state.starts[t.dataset.start]=t.value; pushNode('starts/'+t.dataset.start, t.value||null); render(true); return; }
-  if (t.matches('input[data-brk]')) { state.brk=Math.max(0,Math.min(60,+t.value||0)); pushNode('brk', state.brk); render(true); return; }
-  if (t.matches('input[data-tddate]')) { const td=state.todos[t.dataset.tddate]; if(td){ td.d=t.value||''; pushNode('todos/'+t.dataset.tddate, td); render(true);} return; }
-  if (e.target.id==='pDate' && e.target.value) { planDate = clampDay(e.target.value); render(); }
-});
-document.addEventListener('keydown', e=>{
-  if (tab!=='plan' || (e.key!=='ArrowLeft' && e.key!=='ArrowRight')) return;
-  const a = document.activeElement;
-  if (a && (a.tagName==='SELECT' || a.tagName==='TEXTAREA' || (a.tagName==='INPUT' && a.type!=='checkbox'))) return;
-  stepPlan(e.key==='ArrowRight' ? 1 : -1);
-});
-
-function viewChapters(){
-  const subjects=["Physics","Chemistry","Maths"];
-  const stat=["Not started","In progress","Done","Revised"];
-  return `<p class="hint">Mark a chapter Done when you have finished theory, practice and PYQs. Planned dates come from the schedule.</p>` +
-  subjects.map(s=>{
-    const rows=DATA.chapters.filter(c=>c.subj===s).sort((a,b)=>(a.finish||'9').localeCompare(b.finish||'9')||a.id-b.id).map(c=>{
-      const v=state.chap[c.id]||"Not started";
-      return `<tr><td>${esc(c.name)}</td><td>${c.cls===12?'12th pending':'11th backlog'}</td><td>${c.hrs} h</td><td>${fmtDate(c.start)} to ${fmtDate(c.finish)}</td><td><select data-c="${c.id}" aria-label="Status of ${esc(c.name)}">${stat.map(o=>`<option ${o===v?'selected':''}>${o}</option>`).join('')}</select></td></tr>`;
-    }).join('');
-    return `<div class="sub"><i class="c-${s}"></i><h2>${s}</h2></div><div class="tblwrap"><table class="tbl"><thead><tr><th>Chapter</th><th>Type</th><th>Time</th><th>Planned</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div>`;
-  }).join('');
-}
-
-/* ================= Behind tab, alerts ================= */
-const BASE_TITLE = document.title;
-const isOptional = b => /\[optional\]/.test(b.title);
-function behindData(){
-  const t = localISO(); let tot=0, cnt=0, opt=0; const days=[], bySubj={};
-  DATA.days.forEach(d=>{
-    if (d.date >= t) return;
-    const missed=[]; let optM=0;
-    d.blocks.forEach(b=>{ const o=isOptional(b); b.items.forEach((it,i)=>{ if(it.skip) return; const k=itemKey(d,b,i);
-      if (state.done[k]) return;
-      if (o) { optM+=it.mins; return; }
-      missed.push({k,it,b}); }); });
-    opt += optM;
-    if (missed.length) {
-      const mm = missed.reduce((a,x)=>a+x.it.mins,0);
-      days.push({d,missed,mm}); tot+=mm; cnt+=missed.length;
-      missed.forEach(x=>{ bySubj[x.it.subj]=(bySubj[x.it.subj]||0)+x.it.mins; });
-    }
-  });
-  let todayLeft=0, todayN=0;
-  const td = DATA.days.find(d=>d.date===t);
-  if (td) td.blocks.forEach(b=>{ if(isOptional(b)) return; b.items.forEach((it,i)=>{ if(it.skip) return; if(!state.done[itemKey(td,b,i)]){ todayLeft+=it.mins; todayN++; } }); });
-  let slack=0, remaining=0;
-  DATA.days.forEach(d=>{ if (d.date>=t) { if (d.total>0) remaining++; d.blocks.forEach(b=>b.items.forEach(it=>{ if (it.label.startsWith('Full-syllabus revision')) slack+=it.mins; })); } });
-  return {t,tot,cnt,opt,days,bySubj,todayLeft,todayN,slack,remaining};
-}
-function worstSubject(bd){ return Object.entries(bd.bySubj).sort((a,b)=>b[1]-a[1])[0]; }
-function renderAlert(){
-  const el = document.getElementById('alertbar'); if (!el) return;
-  const bd = behindData(); let cls='ok', txt='';
-  if (!bd.cnt) txt = 'Nothing missed before today. Keep going.';
-  else {
-    cls = (bd.tot>=240 || (bd.slack && bd.tot>bd.slack)) ? 'bad' : (bd.tot>=60 ? 'warn' : 'ok');
-    const w = worstSubject(bd);
-    txt = 'You are '+hrs(bd.tot)+' behind: '+bd.cnt+' block'+(bd.cnt>1?'s':'')+' missed over '+bd.days.length+' day'+(bd.days.length>1?'s':'')+'. Biggest gap: '+w[0]+' ('+hrs(w[1])+').';
-    if (!bd.slack && bd.tot>=60) txt += ' There is no buffer left at the end of the plan, so every missed hour moves the end date. Ask Claude to reflow the schedule.';
-    if (bd.slack && bd.tot>bd.slack) txt += ' That is more than the '+hrs(bd.slack)+' buffer at the end of the plan, so the end date is at risk. Ask Claude to reflow the schedule.';
-  }
-  el.innerHTML = '<div class="alert '+cls+'"><span>'+esc(txt)+'</span>'+(bd.cnt && tab!=='behind' ? '<button class="abtn" type="button" data-gotab="behind">See what I missed</button>' : '')+'</div>';
-  const bdg = document.getElementById('behindBadge');
-  if (bdg) { bdg.textContent = bd.tot ? hrs(bd.tot) : ''; bdg.style.display = bd.tot ? 'inline-block' : 'none'; }
-  document.title = (bd.tot>=30 ? '('+hrs(bd.tot)+' behind) ' : '') + BASE_TITLE;
-}
-
-/* pop-up reminders (per device, only while the page is open in a tab) */
-const AKEY = 'jee-alert-v1';
-let A = {on:false, time:'21:00', last:''};
-try { Object.assign(A, JSON.parse(localStorage.getItem(AKEY)||'{}')); } catch(e) {}
-const saveA = () => { try { localStorage.setItem(AKEY, JSON.stringify(A)); } catch(e) {} };
-const notifOK = () => ('Notification' in window);
-function alertMsg(bd){
-  const bits=[];
-  if (bd.todayN) bits.push('Today: '+bd.todayN+' block'+(bd.todayN>1?'s':'')+' left ('+hrs(bd.todayLeft)+')');
-  if (bd.tot) bits.push('Behind by '+hrs(bd.tot)+' from earlier days');
-  return bits.join('. ');
-}
-function checkAlert(force){
-  if (!A.on || !notifOK() || Notification.permission!=='granted') return;
-  const n=new Date(), p=x=>String(x).padStart(2,'0'), hm=p(n.getHours())+':'+p(n.getMinutes()), t=localISO();
-  if (!force && (A.last===t || hm < A.time)) return;
-  const msg = alertMsg(behindData());
-  if (msg) { try { new Notification('JEE plan', {body:msg}); } catch(e) {} }
-  A.last=t; saveA();
-}
-setInterval(checkAlert, 60000);
-document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) checkAlert(); });
-setTimeout(checkAlert, 1500);
-
-function itemHtml(k, it){
-  return `<label class="item ${esc(it.subj)}">
-    <input type="checkbox" data-k="${esc(k)}" aria-label="Mark done: ${esc(it.label)}">
-    <span><span class="nm">${esc(it.label)}</span><br><span class="chip">${esc(it.tag.replace(' · ',', '))}</span><span class="meta">${esc(it.task)}</span></span>
-    <span class="mins">${it.mins} min</span></label>`;
-}
-function alertCard(){
-  let status;
-  if (!notifOK()) status = 'This browser cannot show pop-up alerts. The red banner and the tab title still show when you open the page.';
-  else if (Notification.permission==='denied') status = 'Pop-ups are blocked for this site. Allow notifications in the browser settings to use them.';
-  else status = A.on ? 'On. A reminder pops up once a day after the time below, if you have something left or are behind.' : 'Off.';
-  return `<div class="card2"><b>Alerts on this device</b>
-    <p class="meta">${esc(status)} Pop-ups only appear while this page is open in a browser tab (a background tab is fine), not when it is closed.</p>
-    <label class="meta">Daily reminder after <input type="time" id="aTime" value="${esc(A.time)}"></label><br>
-    <button class="abtn" type="button" id="aToggle">${A.on?'Turn off pop-up alerts':'Turn on pop-up alerts'}</button>
-    <button class="abtn" type="button" id="aTest">Send a test</button></div>`;
-}
-function viewBehind(){
-  const bd = behindData();
-  const card=(big,label,p)=>`<div class="stat"><b>${big}</b><span>${label}</span><div class="bar"><i style="width:${p}%"></i></div></div>`;
-  let h = '<p class="hint">Counts every block from days before today that is not ticked. Today only counts once it is over. Blocks marked [optional] are never counted. Tick a block here when you catch up and it drops off the list.</p>';
-  const used = bd.slack ? Math.min(100, Math.round(bd.tot*100/bd.slack)) : (bd.tot?100:0);
-  h += '<div class="stats">' +
-    card(hrs(bd.tot), 'behind ('+bd.cnt+' blocks, '+bd.days.length+' days)', used) +
-    card(bd.todayN+' blocks', 'left today ('+hrs(bd.todayLeft)+')', 0) +
-    card(hrs(Math.max(0,bd.slack-bd.tot)), bd.slack ? 'of the '+hrs(bd.slack)+' end-of-plan buffer left' : 'end-of-plan buffer left (none: every missed hour moves the end date)', bd.slack?Math.max(0,100-used):0) + '</div>';
-  const chips = Object.entries(bd.bySubj).sort((a,b)=>b[1]-a[1]).map(([s,m])=>`<span class="chip">${esc(s==='Mixed'?'Revision and tests':s)}: ${hrs(m)}</span>`).join('');
-  if (chips) h += '<p class="meta" style="margin:12px 0 4px">Where the gap is</p><div>'+chips+'</div>';
-  if (bd.tot && bd.remaining) h += '<p class="hint">Catching up over the next 7 days would mean about '+Math.ceil(bd.tot/7)+' extra minutes a day on top of the plan. If that is too much, tell Claude and it will move the end date instead of adding hours.</p>';
-  if (bd.opt) h += '<p class="hint">Optional blocks skipped: '+hrs(bd.opt)+' (not counted above).</p>';
-  h += alertCard();
-  if (!bd.days.length) return h + '<div class="empty">Nothing missed. You are caught up.</div>';
-  h += '<div class="sub"><h2>What you missed, day by day</h2></div>';
-  h += bd.days.map(x=>{
-    const seg = x.missed.map(m=>`<i class="c-${esc(m.it.subj)}" style="flex:${m.it.mins}" title="${esc(m.it.label)}, ${m.it.mins} min"></i>`).join('');
-    return `<details class="day" data-date="${x.d.date}">
-      <summary><div class="dayhead"><h3>${esc(x.d.dow)}, ${fmtDate(x.d.date)}</h3><small>${hrs(x.mm)} missed · ${x.missed.length} block${x.missed.length>1?'s':''}</small></div><div class="seg">${seg}</div></summary>
-      <div class="blocks"><div class="block"><button class="abtn" type="button" data-markday="${x.d.date}">Mark the whole day done</button>${x.missed.map(m=>itemHtml(m.k,m.it)).join('')}</div></div></details>`;
-  }).join('');
-  return h;
-}
-function setTab(name){
-  tab = name;
-  document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected', x.dataset.tab===name));
-  render();
-}
-document.getElementById('alertbar').addEventListener('click', e=>{ const b=e.target.closest('[data-gotab]'); if(b) setTab(b.dataset.gotab); });
-document.getElementById('view').addEventListener('click', e=>{
-  const m = e.target.closest('[data-markday]');
-  if (m) {
-    const day = DATA.days.find(d=>d.date===m.dataset.markday); if (!day) return;
-    day.blocks.forEach(b=>{ if(isOptional(b)) return; b.items.forEach((it,i)=>{ if(it.skip) return; const k=itemKey(day,b,i); if(!state.done[k]){ state.done[k]=true; pushPatch('done',k,true); } }); });
-    render(true); return;
-  }
-  if (e.target.id==='aToggle') {
-    if (A.on) { A.on=false; saveA(); render(true); return; }
-    if (!notifOK()) { render(true); return; }
-    Notification.requestPermission().then(p=>{ A.on = (p==='granted'); saveA(); render(true); }).catch(()=>render(true));
-    return;
-  }
-  if (e.target.id==='aTest') {
-    const msg = alertMsg(behindData()) || 'You are all caught up.';
-    if (notifOK() && Notification.permission==='granted') { try { new Notification('JEE plan (test)', {body:msg}); } catch(err) {} }
-    else if (notifOK()) { Notification.requestPermission().then(p=>{ if(p==='granted'){ A.on=true; saveA(); try{ new Notification('JEE plan (test)', {body:msg}); }catch(err){} } render(true); }); }
-  }
-});
-document.getElementById('view').addEventListener('change', e=>{
-  if (e.target.id==='aTime') { A.time = e.target.value || '21:00'; A.last=''; saveA(); }
-});
-
-function mapSubj(s){ return s==='Physics'||s==='Chemistry'||s==='Maths'?s:'Mixed'; }
-function applyTodos(){
-  const byDate={};
-  Object.keys(state.todos||{}).forEach(id=>{ const td=state.todos[id]; if(td&&td.d) (byDate[td.d]=byDate[td.d]||[]).push(id); });
-  DATA.days.forEach(day=>{
-    day.blocks=day.blocks.filter(b=>!b.todo);
-    const ids=byDate[day.date];
-    if(ids&&ids.length){
-      const items=ids.sort().map(id=>{const td=state.todos[id]; return {label:td.t,tag:'To-do · '+(td.s||'Other'),task:'Added from your To-do list',mins:td.m||60,cls:0,subj:mapSubj(td.s),key:'td_'+id};});
-      day.blocks.push({n:90,title:'Your to-dos (added by you)',mins:items.reduce((a,x)=>a+x.mins,0),items:items,todo:true});
-    }
-    day.total=day.blocks.reduce((a,b)=>a+b.mins,0);
-  });
-}
-function viewTodo(){
-  const t=localISO(), last=DATA.days[DATA.days.length-1].date;
-  const ids=Object.keys(state.todos||{});
-  const row=id=>{ const td=state.todos[id], k='td_'+id, d=!!state.done[k], sub=mapSubj(td.s);
-    return `<div class="tditem"><label class="item ${esc(sub)} ${d?'done':''}"><input type="checkbox" data-k="${esc(k)}" ${d?'checked':''} aria-label="Mark done: ${esc(td.t)}"><span><span class="nm">${esc(td.t)}</span><br><span class="chip">${esc(td.s||'Other')}</span><span class="meta">${td.d?'Scheduled for '+fmtDate(td.d):'Not scheduled yet'}</span></span><span class="mins">${td.m||60} min</span></label>
-      <div class="tdctl"><label class="meta">Date <input type="date" data-tddate="${esc(id)}" value="${esc(td.d||'')}" min="${t}" max="${last}"></label><button class="abtn" type="button" data-tddel="${esc(id)}">Delete</button></div></div>`; };
-  const un=ids.filter(i=>!state.todos[i].d).sort(), sc=ids.filter(i=>state.todos[i].d).sort((a,b)=>state.todos[a].d.localeCompare(state.todos[b].d));
-  return `<p class="hint">Add anything you missed or extra work you manage to do. Pick a date and it appears in your schedule on that day, in its own block at the end. Leave the date empty to keep it here for when you get time. You can set or change the date later.</p>
-  <div class="card2"><div class="tdform">
-    <label>What to do<input id="tdText" type="text" placeholder="e.g. Optics PYQs, Chem formula sheet"></label>
-    <label>Subject<select id="tdSub"><option>Physics</option><option>Chemistry</option><option>Maths</option><option>Other</option></select></label>
-    <label>Minutes<input id="tdMin" type="number" min="5" step="5" value="60"></label>
-    <label>Date (optional)<input id="tdDate" type="date" min="${t}" max="${last}"></label>
-    <button class="abtn" type="button" data-tdadd="1">Add to-do</button></div></div>
-  <div class="sub"><h2>Scheduled</h2></div>${sc.length?sc.map(row).join(''):'<div class="empty">Nothing scheduled from here yet.</div>'}
-  <div class="sub"><h2>Not scheduled yet</h2></div>${un.length?un.map(row).join(''):'<div class="empty">Nothing waiting.</div>'}`;
-}
-document.getElementById('view').addEventListener('click', e=>{
-  const a=e.target.closest('[data-tdadd]');
-  if(a){
-    const text=(document.getElementById('tdText').value||'').trim(); if(!text) return;
-    const id=Date.now().toString(36)+Math.random().toString(36).slice(2,5);
-    const td={t:text,s:document.getElementById('tdSub').value,m:Math.max(5,+document.getElementById('tdMin').value||60),d:document.getElementById('tdDate').value||''};
-    state.todos[id]=td; pushNode('todos/'+id, td);
-    ['tdText','tdDate'].forEach(x=>document.getElementById(x).value=''); render(true); return;
-  }
-  const dl=e.target.closest('[data-tddel]');
-  if(dl){ const id=dl.dataset.tddel; delete state.todos[id]; pushNode('todos/'+id,null); delete state.done['td_'+id]; pushPatch('done','td_'+id,false); render(true); }
-});
-let tab="today";
-function render(keep){
-  const v=document.getElementById('view');
-  const open = keep ? new Set([...document.querySelectorAll('details.day[open]')].map(d=>d.dataset.date)) : null;
-  const closed = keep ? new Set([...document.querySelectorAll('details.day:not([open])')].map(d=>d.dataset.date)) : null;
-  const y = window.scrollY;
-  applyTodos();
-  const keepIds=['tdText','tdSub','tdMin','tdDate','pSearch']; const vals={}; keepIds.forEach(x=>{const el=document.getElementById(x); if(el) vals[x]=el.value;});
-  const hadFocus=document.activeElement&&document.activeElement.id;
-  v.innerHTML = tab==="today"?viewToday():tab==="plan"?viewPlan():tab==="todo"?viewTodo():tab==="behind"?viewBehind():viewChapters();
-  if(tab==='todo') keepIds.forEach(x=>{const el=document.getElementById(x); if(el&&vals[x]!==undefined) el.value=vals[x];});
-  if (keep) {
-    document.querySelectorAll('details.day').forEach(d=>{ if(open.has(d.dataset.date)) d.open=true; else if(closed.has(d.dataset.date)) d.open=false; });
-    window.scrollTo(0,y);
-  }
-  if (!canWrite) v.querySelectorAll('input[data-k],select[data-c]').forEach(x=>x.disabled=true);
-  renderStats();
-}
-document.querySelector('nav').addEventListener('click',e=>{
-  const b=e.target.closest('button[data-tab]'); if(!b) return;
-  setTab(b.dataset.tab);
-});
-document.getElementById('view').addEventListener('change',e=>{
-  const t=e.target;
-  if(t.matches('input[data-k]')){
-    state.done[t.dataset.k]=t.checked; pushPatch('done', t.dataset.k, t.checked);
-    t.closest('.item').classList.toggle('done',t.checked); renderStats(); if(tab==='behind') setTimeout(()=>render(true),250);
-    const det=t.closest('details'); if(det){ const items=det.querySelectorAll('input[data-k]'); const n=[...items].filter(i=>i.checked).length; const sm=det.querySelector('summary small'); if(sm){ sm.textContent=sm.textContent.replace(/\d+\/\d+ done/, n+"/"+items.length+" done"); } }
-  } else if(t.matches('select[data-c]')){
-    state.chap[t.dataset.c]=t.value; pushPatch('chap', t.dataset.c, t.value); renderStats();
-  }
-});
-document.getElementById('themeBtn').addEventListener('click',()=>{
-  const r=document.documentElement; const cur=r.getAttribute('data-theme');
-  const sysDark=window.matchMedia('(prefers-color-scheme: dark)').matches;
-  const next=(cur?cur==='dark':sysDark)?'light':'dark'; r.setAttribute('data-theme',next);
-});
+function tg(id,v){S.done[id]=v;save();render()}
+function esc(s){return String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function setScore(id,v){S.score[id]=v;save();render()}
+function er(id,k,v){S.err[id]=S.err[id]||{};S.err[id][k]=v;save();render()}
+function errView(){
+ const l=chs.filter(c=>S.score[c.id]===undefined||S.score[c.id]==="").sort((a,b)=>(!!S.done[b.id])-(!!S.done[a.id]));
+ const T=["Concept gap","Formula forgotten","Calculation error","Silly mistake","Time pressure","Misread question"];
+ let h=`<div class="box"><b>${l.length} chapters without a logged score</b><div class="lg">Log a score on the Schedule tab (or here) and the chapter leaves this list. Studied chapters come first.</div></div>`;
+ for(const c of l){const e=S.err[c.id]||{};
+  h+=`<div class="d${e.ok?" full":""}"><div class="dh"><b>${c.n}${c.star?" ★":""}</b><span class="tag"><span class="sub ${c.s}">${c.s}</span> ${S.done[c.id]?"Studied":"Not studied yet"}</span></div>`+
+  `<div class="mock" style="background:transparent;padding:8px 0 0"><select onchange="er('${c.id}','t',this.value)"><option value="">Main error type…</option>${T.map(t=>`<option${e.t==t?" selected":""}>${t}</option>`).join("")}</select>`+
+  `<label>Score <input class="sc" type="number" min="0" max="100" placeholder="%" onchange="setScore('${c.id}',this.value)"></label>`+
+  `<label><input type="checkbox" ${e.ok?"checked":""} onchange="er('${c.id}','ok',this.checked)"> Analysed</label></div>`+
+  `<textarea placeholder="What went wrong? What will you do differently?" onchange="er('${c.id}','n',this.value)">${esc(e.n)}</textarea></div>`}
+ return h}
+function mk(d,k,v){S.mock[d]=S.mock[d]||{};S.mock[d][k]=v;save();render()}
+document.getElementById("fl").innerHTML=["all","pending","today"].map(f=>`<button data-f="${f}" class="${f=="all"?"on":""}">${f[0].toUpperCase()+f.slice(1)}</button>`).join("");
+document.getElementById("fl").onclick=e=>{const f=e.target.dataset.f;if(!f)return;filt=f;[...e.currentTarget.children].forEach(b=>b.classList.toggle("on",b.dataset.f==f));render()};
+const tb=document.getElementById("tabs");
+tb.innerHTML='<button data-t="sch" class="on">Schedule</button><button data-t="err">Error analysis</button>';
+tb.onclick=e=>{const t=e.target.dataset.t;if(!t)return;tab=t;[...tb.children].forEach(b=>b.classList.toggle("on",b.dataset.t==t));document.getElementById("fl").style.display=t=="sch"?"flex":"none";render()};
 render();
-</script>
-</body>
-</html>
+</script></body></html>

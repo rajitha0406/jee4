@@ -39,7 +39,7 @@ button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 <p class="s">First round of revision · 7 Dec – 30 Dec 2026 · skipping 11 &amp; 12 Dec · mock every 3rd study day</p>
 <div class="box"><div class="row"><b>Overall</b><span id="op"></span></div><div class="bar"><i id="ob"></i></div>
 <div class="g" id="sg" style="margin-top:10px"></div></div>
-<div class="box lg" id="bn" style="display:none"></div>
+<div class="box lg" id="bn">Connecting to the shared database…</div>
 <div class="f" id="tabs"></div>
 <div class="f" id="fl"></div>
 <div id="days"></div>
@@ -120,16 +120,18 @@ const tb=document.getElementById("tabs");
 tb.innerHTML='<button data-t="sch" class="on">Schedule</button><button data-t="err">Error analysis</button>';
 tb.onclick=e=>{const t=e.target.dataset.t;if(!t)return;tab=t;[...tb.children].forEach(b=>b.classList.toggle("on",b.dataset.t==t));document.getElementById("fl").style.display=t=="sch"?"flex":"none";render()};
 render();
-</script><script type="module">
+setTimeout(()=>{const b=document.getElementById("bn");if(b.textContent.startsWith("Connecting")){b.textContent="The Firebase code did not load. Open the deployed GitHub link (not a preview or a saved copy), make sure you are online, and check the browser console (F12) for errors."}},4000);
+</script>
+<script type="module">
 /* ====== PASTE YOUR FIREBASE CONFIG HERE (Firebase console > Project settings > Your apps > Web app) ====== */
-const firebaseConfig = {
-  apiKey: "AIzaSyADMAU6xMnZ5Uap8etHw8f2zI_-TUzkYtc",
-  authDomain: "jee-track-3de0f.firebaseapp.com",
-  databaseURL: "https://jee-track-3de0f-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "jee-track-3de0f",
-  storageBucket: "jee-track-3de0f.firebasestorage.app",
-  messagingSenderId: "916834454032",
-  appId: "1:916834454032:web:7be735e17ee1053aef5895"
+const FIREBASE_CONFIG={
+  apiKey:"AIzaSyADMAU6xMnZ5Uap8etHw8f2zI_-TUzkYtc",
+  authDomain:"jee-track-3de0f.firebaseapp.com",
+  databaseURL:"https://jee-track-3de0f-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId:"jee-track-3de0f",
+  storageBucket:"jee-track-3de0f.firebasestorage.app",
+  messagingSenderId:"916834454032",
+  appId:"1:916834454032:web:7be735e17ee1053aef5895"
 };
 /* ================================================================================================= */
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";

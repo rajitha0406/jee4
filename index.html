@@ -102,11 +102,12 @@ function er(id,k,v){S.err[id]=S.err[id]||{};S.err[id][k]=v;save();render()}
 function errView(){
  const l=chs.filter(c=>S.score[c.id]===undefined||S.score[c.id]==="").sort((a,b)=>(!!S.done[b.id])-(!!S.done[a.id]));
  const T=["Concept gap","Formula forgotten","Calculation error","Silly mistake","Time pressure","Misread question"];
- let h=`<div class="box"><b>${l.length} chapters without a logged score</b><div class="lg">Log a score on the Schedule tab (or here) and the chapter leaves this list. Studied chapters come first.</div></div>`;
+ let h=`<div class="box"><b>${l.length} chapters without a logged score</b> · <span class="lg">${l.filter(c=>(S.err[c.id]||{}).rt).length} marked for retest</span><div class="lg">Log a score on the Schedule tab (or here) and the chapter leaves this list. Studied chapters come first.</div></div>`;
  for(const c of l){const e=S.err[c.id]||{};
   h+=`<div class="d${e.ok?" full":""}"><div class="dh"><b>${c.n}${c.star?" ★":""}</b><span class="tag"><span class="sub ${c.s}">${c.s}</span> ${S.done[c.id]?"Studied":"Not studied yet"}</span></div>`+
   `<div class="mock" style="background:transparent;padding:8px 0 0"><select onchange="er('${c.id}','t',this.value)"><option value="">Main error type…</option>${T.map(t=>`<option${e.t==t?" selected":""}>${t}</option>`).join("")}</select>`+
   `<label>Score <input class="sc" type="number" min="0" max="100" placeholder="%" onchange="setScore('${c.id}',this.value)"></label>`+
+  `<label><input type="checkbox" ${e.rt?"checked":""} onchange="er('${c.id}','rt',this.checked)"> Take retest</label>`+
   `<label><input type="checkbox" ${e.ok?"checked":""} onchange="er('${c.id}','ok',this.checked)"> Analysed</label></div>`+
   `<textarea placeholder="What went wrong? What will you do differently?" onchange="er('${c.id}','n',this.value)">${esc(e.n)}</textarea></div>`}
  return h}

@@ -39,10 +39,11 @@ button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 <p class="s">First round of revision · 7 Dec – 30 Dec 2026 · skipping 11 &amp; 12 Dec · mock every 3rd study day</p>
 <div class="box"><div class="row"><b>Overall</b><span id="op"></span></div><div class="bar"><i id="ob"></i></div>
 <div class="g" id="sg" style="margin-top:10px"></div></div>
+<div class="box lg" id="bn" style="display:none"></div>
 <div class="f" id="tabs"></div>
 <div class="f" id="fl"></div>
 <div id="days"></div>
-<p class="lg">★ = purple-marked chapter (more time). Hours shown are scaled so everything fits before 30 Dec. Ticks are saved in this browser.</p>
+<p class="lg">★ = purple-marked chapter (more time). Hours shown are scaled so everything fits before 30 Dec. Progress is shared live with everyone using this page once Firebase is configured.</p>
 </div>
 <script>
 const EXT_HOURS=9, NORMAL_HOURS=6, MOCK_HOURS=3; // edit EXT_HOURS for 24–30 Dec
@@ -73,6 +74,7 @@ let S={done:{},mock:{},score:{},err:{}},filt="all",tab="sch";
 try{S=JSON.parse(localStorage.getItem("rev-v1"))||S}catch(e){}
 S.score=S.score||{};S.err=S.err||{};
 const save=()=>{try{localStorage.setItem("rev-v1",JSON.stringify(S))}catch(e){}};
+let write=(path,val)=>save(); // replaced by Firebase writer below when configured
 const todayD=(()=>{const t=new Date();return t.getFullYear()==2026&&t.getMonth()==11?t.getDate():0})();
 function render(){
  const el=document.getElementById("days");let h="";
@@ -95,10 +97,10 @@ function render(){
  sg+=`<div class="g0"></div>`;document.getElementById("sg").innerHTML=sg.replace('<div class="g0"></div>',"");
  document.getElementById("op").textContent+=` · scores ${chs.filter(c=>S.score[c.id]!==undefined&&S.score[c.id]!=="").length}/${tot} · mocks ${md}/${mocks.length}`;
 }
-function tg(id,v){S.done[id]=v;save();render()}
+function tg(id,v){S.done[id]=v;write("done/"+id,v);render()}
 function esc(s){return String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
-function setScore(id,v){S.score[id]=v;save();render()}
-function er(id,k,v){S.err[id]=S.err[id]||{};S.err[id][k]=v;save();render()}
+function setScore(id,v){S.score[id]=v;write("score/"+id,v===""?null:v);render()}
+function er(id,k,v){S.err[id]=S.err[id]||{};S.err[id][k]=v;write("err/"+id+"/"+k,(v===""||v===false)?null:v);render()}
 function errView(){
  const l=chs.filter(c=>S.score[c.id]===undefined||S.score[c.id]==="").sort((a,b)=>(!!S.done[b.id])-(!!S.done[a.id]));
  const T=["Concept gap","Formula forgotten","Calculation error","Silly mistake","Time pressure","Misread question"];
@@ -111,11 +113,44 @@ function errView(){
   `<label><input type="checkbox" ${e.ok?"checked":""} onchange="er('${c.id}','ok',this.checked)"> Analysed</label></div>`+
   `<textarea placeholder="What went wrong? What will you do differently?" onchange="er('${c.id}','n',this.value)">${esc(e.n)}</textarea></div>`}
  return h}
-function mk(d,k,v){S.mock[d]=S.mock[d]||{};S.mock[d][k]=v;save();render()}
+function mk(d,k,v){S.mock[d]=S.mock[d]||{};S.mock[d][k]=v;write("mock/d"+d+"/"+k,(v===""||v===false)?null:v);render()}
 document.getElementById("fl").innerHTML=["all","pending","today"].map(f=>`<button data-f="${f}" class="${f=="all"?"on":""}">${f[0].toUpperCase()+f.slice(1)}</button>`).join("");
 document.getElementById("fl").onclick=e=>{const f=e.target.dataset.f;if(!f)return;filt=f;[...e.currentTarget.children].forEach(b=>b.classList.toggle("on",b.dataset.f==f));render()};
 const tb=document.getElementById("tabs");
 tb.innerHTML='<button data-t="sch" class="on">Schedule</button><button data-t="err">Error analysis</button>';
 tb.onclick=e=>{const t=e.target.dataset.t;if(!t)return;tab=t;[...tb.children].forEach(b=>b.classList.toggle("on",b.dataset.t==t));document.getElementById("fl").style.display=t=="sch"?"flex":"none";render()};
 render();
-</script></body></html>
+</script><script type="module">
+/* ====== PASTE YOUR FIREBASE CONFIG HERE (Firebase console > Project settings > Your apps > Web app) ====== */
+const firebaseConfig = {
+  apiKey: "AIzaSyADMAU6xMnZ5Uap8etHw8f2zI_-TUzkYtc",
+  authDomain: "jee-track-3de0f.firebaseapp.com",
+  databaseURL: "https://jee-track-3de0f-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "jee-track-3de0f",
+  storageBucket: "jee-track-3de0f.firebasestorage.app",
+  messagingSenderId: "916834454032",
+  appId: "1:916834454032:web:7be735e17ee1053aef5895"
+};
+/* ================================================================================================= */
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getDatabase,ref,set,onValue} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+const bn=document.getElementById("bn");
+const say=t=>{bn.textContent=t;bn.style.display="block"};
+if(FIREBASE_CONFIG.apiKey.startsWith("PASTE")){
+  say("Firebase is not configured yet, so progress is saved only in this browser.");
+}else{
+  const db=getDatabase(initializeApp(FIREBASE_CONFIG));
+  write=(path,val)=>set(ref(db,"tracker/"+path),val).catch(e=>say("Could not save: "+e.message));
+  let pending=false;
+  onValue(ref(db,"tracker"),snap=>{
+    const v=snap.val()||{};
+    S.done=v.done||{};S.score=v.score||{};S.err=v.err||{};S.mock={};
+    for(const k in (v.mock||{}))S.mock[+k.slice(1)]=v.mock[k];
+    say("Live: shared with everyone who opens this page.");
+    const a=document.activeElement;
+    if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))pending=true;else render();
+  },e=>say("Could not connect to the database: "+e.message));
+  addEventListener("focusout",()=>{if(pending){pending=false;setTimeout(render,0)}});
+}
+</script>
+</body></html>
